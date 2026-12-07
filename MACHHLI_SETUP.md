@@ -2,6 +2,23 @@
 
 The theme code is in this repo. These are the parts that live in the Shopify admin and can't be committed. Shopify ignores this file because it sits at the repo root.
 
+## Quick start: site structure without real products (about 30 minutes)
+Do these now so the designer and owner have a working site to style. Everything else below can wait until products exist.
+
+1. **Connect the theme** (section 1) and click **Customize**.
+2. **Collections** (section 3): create Swim, Resort, Bikini and Monokini. They can stay empty.
+3. **Pages** (section 7): create Escape (template `page.escape`) and Size Guide. Other pages can be empty for now.
+4. **Menus** (section 8): set up the main menu and the footer menu.
+5. **Optional sample products:** Products → Import → upload `samples/machhli-sample-products.csv` (9 products, sizes XS–XL, tagged `sample`, no images). They fill the collections automatically through the product-type rules, so grids, carousels, filters and the product page can be designed. Before launch, filter products by tag `sample` → select all → Delete.
+6. **Turn on the password page** (Online Store → Preferences) so the public can't see the work in progress.
+
+What the designer sees before content is added:
+- Image slots show Shopify placeholder illustrations. Upload photos in Customize.
+- Empty product carousels show placeholder cards.
+- Review cards are marked "(sample)" until review metaobjects exist.
+- The logo is a text placeholder and the brand icons are rough drawings until the SVGs are added (section 10).
+- In Shop the Look, pick products for the blocks (sample products work).
+
 ## 1. Connect the theme
 Online Store → Themes → Add theme → Connect from GitHub → `Griz-sys/machhli-theme`, branch `main`.
 Preview it, then publish when ready. Edits in the theme editor are committed back to `main`, so run `git pull` before working locally.

@@ -1,0 +1,46 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Requires Shipping,Variant Taxable,Status
+sample-mango-pop-bikini,[Sample] Mango Pop Bikini,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Bikini,sample,TRUE,Size,XS,SAMPLE-MANGO-POP-BIK-XS,200,shopify,10,deny,manual,3499,TRUE,TRUE,active
+sample-mango-pop-bikini,,,,,,,,S,SAMPLE-MANGO-POP-BIK-S,200,shopify,10,deny,manual,3499,TRUE,TRUE,
+sample-mango-pop-bikini,,,,,,,,M,SAMPLE-MANGO-POP-BIK-M,200,shopify,10,deny,manual,3499,TRUE,TRUE,
+sample-mango-pop-bikini,,,,,,,,L,SAMPLE-MANGO-POP-BIK-L,200,shopify,10,deny,manual,3499,TRUE,TRUE,
+sample-mango-pop-bikini,,,,,,,,XL,SAMPLE-MANGO-POP-BIK-XL,200,shopify,10,deny,manual,3499,TRUE,TRUE,
+sample-chuski-triangle-bikini,[Sample] Chuski Triangle Bikini,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Bikini,sample,TRUE,Size,XS,SAMPLE-CHUSKI-TRIANG-XS,200,shopify,10,deny,manual,3299,TRUE,TRUE,active
+sample-chuski-triangle-bikini,,,,,,,,S,SAMPLE-CHUSKI-TRIANG-S,200,shopify,10,deny,manual,3299,TRUE,TRUE,
+sample-chuski-triangle-bikini,,,,,,,,M,SAMPLE-CHUSKI-TRIANG-M,200,shopify,10,deny,manual,3299,TRUE,TRUE,
+sample-chuski-triangle-bikini,,,,,,,,L,SAMPLE-CHUSKI-TRIANG-L,200,shopify,10,deny,manual,3299,TRUE,TRUE,
+sample-chuski-triangle-bikini,,,,,,,,XL,SAMPLE-CHUSKI-TRIANG-XL,200,shopify,10,deny,manual,3299,TRUE,TRUE,
+sample-gokarna-bandeau-bikini,[Sample] Gokarna Bandeau Bikini,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Bikini,sample,TRUE,Size,XS,SAMPLE-GOKARNA-BANDE-XS,200,shopify,10,deny,manual,3699,TRUE,TRUE,active
+sample-gokarna-bandeau-bikini,,,,,,,,S,SAMPLE-GOKARNA-BANDE-S,200,shopify,10,deny,manual,3699,TRUE,TRUE,
+sample-gokarna-bandeau-bikini,,,,,,,,M,SAMPLE-GOKARNA-BANDE-M,200,shopify,10,deny,manual,3699,TRUE,TRUE,
+sample-gokarna-bandeau-bikini,,,,,,,,L,SAMPLE-GOKARNA-BANDE-L,200,shopify,10,deny,manual,3699,TRUE,TRUE,
+sample-gokarna-bandeau-bikini,,,,,,,,XL,SAMPLE-GOKARNA-BANDE-XL,200,shopify,10,deny,manual,3699,TRUE,TRUE,
+sample-hibiscus-one-piece,[Sample] Hibiscus One-piece,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Monokini,sample,TRUE,Size,XS,SAMPLE-HIBISCUS-ONE--XS,200,shopify,10,deny,manual,4299,TRUE,TRUE,active
+sample-hibiscus-one-piece,,,,,,,,S,SAMPLE-HIBISCUS-ONE--S,200,shopify,10,deny,manual,4299,TRUE,TRUE,
+sample-hibiscus-one-piece,,,,,,,,M,SAMPLE-HIBISCUS-ONE--M,200,shopify,10,deny,manual,4299,TRUE,TRUE,
+sample-hibiscus-one-piece,,,,,,,,L,SAMPLE-HIBISCUS-ONE--L,200,shopify,10,deny,manual,4299,TRUE,TRUE,
+sample-hibiscus-one-piece,,,,,,,,XL,SAMPLE-HIBISCUS-ONE--XL,200,shopify,10,deny,manual,4299,TRUE,TRUE,
+sample-chilli-scoop-monokini,[Sample] Chilli Scoop Monokini,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Monokini,sample,TRUE,Size,XS,SAMPLE-CHILLI-SCOOP--XS,200,shopify,10,deny,manual,4499,TRUE,TRUE,active
+sample-chilli-scoop-monokini,,,,,,,,S,SAMPLE-CHILLI-SCOOP--S,200,shopify,10,deny,manual,4499,TRUE,TRUE,
+sample-chilli-scoop-monokini,,,,,,,,M,SAMPLE-CHILLI-SCOOP--M,200,shopify,10,deny,manual,4499,TRUE,TRUE,
+sample-chilli-scoop-monokini,,,,,,,,L,SAMPLE-CHILLI-SCOOP--L,200,shopify,10,deny,manual,4499,TRUE,TRUE,
+sample-chilli-scoop-monokini,,,,,,,,XL,SAMPLE-CHILLI-SCOOP--XL,200,shopify,10,deny,manual,4499,TRUE,TRUE,
+sample-ocean-square-neck-one-piece,[Sample] Ocean Square-neck One-piece,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Monokini,sample,TRUE,Size,XS,SAMPLE-OCEAN-SQUARE--XS,200,shopify,10,deny,manual,4199,TRUE,TRUE,active
+sample-ocean-square-neck-one-piece,,,,,,,,S,SAMPLE-OCEAN-SQUARE--S,200,shopify,10,deny,manual,4199,TRUE,TRUE,
+sample-ocean-square-neck-one-piece,,,,,,,,M,SAMPLE-OCEAN-SQUARE--M,200,shopify,10,deny,manual,4199,TRUE,TRUE,
+sample-ocean-square-neck-one-piece,,,,,,,,L,SAMPLE-OCEAN-SQUARE--L,200,shopify,10,deny,manual,4199,TRUE,TRUE,
+sample-ocean-square-neck-one-piece,,,,,,,,XL,SAMPLE-OCEAN-SQUARE--XL,200,shopify,10,deny,manual,4199,TRUE,TRUE,
+sample-sunset-set,[Sample] Sunset Bikini + Sarong Set,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Set,sample,TRUE,Size,XS,SAMPLE-SUNSET-SET-XS,200,shopify,10,deny,manual,5999,TRUE,TRUE,active
+sample-sunset-set,,,,,,,,S,SAMPLE-SUNSET-SET-S,200,shopify,10,deny,manual,5999,TRUE,TRUE,
+sample-sunset-set,,,,,,,,M,SAMPLE-SUNSET-SET-M,200,shopify,10,deny,manual,5999,TRUE,TRUE,
+sample-sunset-set,,,,,,,,L,SAMPLE-SUNSET-SET-L,200,shopify,10,deny,manual,5999,TRUE,TRUE,
+sample-sunset-set,,,,,,,,XL,SAMPLE-SUNSET-SET-XL,200,shopify,10,deny,manual,5999,TRUE,TRUE,
+sample-citrus-sarong,[Sample] Citrus Sarong,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Sarong,sample,TRUE,Size,XS,SAMPLE-CITRUS-SARONG-XS,200,shopify,10,deny,manual,2499,TRUE,TRUE,active
+sample-citrus-sarong,,,,,,,,S,SAMPLE-CITRUS-SARONG-S,200,shopify,10,deny,manual,2499,TRUE,TRUE,
+sample-citrus-sarong,,,,,,,,M,SAMPLE-CITRUS-SARONG-M,200,shopify,10,deny,manual,2499,TRUE,TRUE,
+sample-citrus-sarong,,,,,,,,L,SAMPLE-CITRUS-SARONG-L,200,shopify,10,deny,manual,2499,TRUE,TRUE,
+sample-citrus-sarong,,,,,,,,XL,SAMPLE-CITRUS-SARONG-XL,200,shopify,10,deny,manual,2499,TRUE,TRUE,
+sample-andaman-cover-up,[Sample] Andaman Cover-up,<p>SAMPLE PRODUCT for layout only. Replace or delete before launch.</p>,Machhli,Cover-up,sample,TRUE,Size,XS,SAMPLE-ANDAMAN-COVER-XS,200,shopify,10,deny,manual,2999,TRUE,TRUE,active
+sample-andaman-cover-up,,,,,,,,S,SAMPLE-ANDAMAN-COVER-S,200,shopify,10,deny,manual,2999,TRUE,TRUE,
+sample-andaman-cover-up,,,,,,,,M,SAMPLE-ANDAMAN-COVER-M,200,shopify,10,deny,manual,2999,TRUE,TRUE,
+sample-andaman-cover-up,,,,,,,,L,SAMPLE-ANDAMAN-COVER-L,200,shopify,10,deny,manual,2999,TRUE,TRUE,
+sample-andaman-cover-up,,,,,,,,XL,SAMPLE-ANDAMAN-COVER-XL,200,shopify,10,deny,manual,2999,TRUE,TRUE,
