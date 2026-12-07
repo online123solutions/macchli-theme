@@ -146,9 +146,10 @@
             </ul>
           </nav>
           <div class="menu-drawer__utility-links">
-            {%- if section.settings.drawer_secondary_menu != blank -%}
+            {%- comment -%} Machhli: header sections allow one menu setting, so the drawer reads the footer menu directly. {%- endcomment -%}
+            {%- if linklists.footer.links.size > 0 -%}
               <ul class="list-unstyled mh-drawer-secondary" role="list">
-                {%- for link in section.settings.drawer_secondary_menu.links -%}
+                {%- for link in linklists.footer.links -%}
                   <li><a href="{{ link.url }}" class="link link--text">{{ link.title | escape }}</a></li>
                 {%- endfor -%}
               </ul>

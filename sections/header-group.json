@@ -48,7 +48,6 @@
         "mobile_logo_variant": "wordmark",
         "mobile_logo_width": 112,
         "show_drawer_desktop": true,
-        "drawer_secondary_menu": "footer",
         "show_nav_mobile": true,
         "transparent_on_home": true,
         "transparent_text_color": "#FFFFFF"
