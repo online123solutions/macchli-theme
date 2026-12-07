@@ -36,7 +36,7 @@
                   alt: block.settings.title
               }}
             {%- else -%}
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'mh-placeholder' }}
+              {%- render 'mh-placeholder', index: forloop.index -%}
             {%- endif -%}
           </div>
           <div class="mh-split__label">
@@ -114,7 +114,7 @@
   }
 
   .mh-split__media img,
-  .mh-split__media .mh-placeholder {
+  .mh-split__media .mh-ph {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -132,9 +132,10 @@
     background: linear-gradient(to top, rgba(var(--mh-cocoa), 0.45), transparent);
   }
 
-  .mh-split__title {
-    font-size: clamp(4rem, 9vw, 9.6rem);
+  .mh-split__label .mh-split__title {
+    font-size: clamp(3.6rem, 7vw, 8rem);
     color: rgb(var(--mh-sand));
+    overflow-wrap: normal;
   }
 
   .mh-split__cta {

@@ -1,0 +1,20 @@
+{% doc %}
+  Colour-blocked PLACEHOLDER for an empty image slot: a brand colour scheme with a large brand icon.
+  Cycles colours and icons by index so neighbouring placeholders differ. Disappears once an image is set.
+
+  @param {number} [index] - Position, used to pick colour and icon
+  @param {string} [class] - Extra classes
+
+  @example
+  {% render 'mh-placeholder', index: forloop.index %}
+{% enddoc %}
+{%- liquid
+  assign schemes = 'scheme-2,scheme-3,scheme-5,scheme-8,scheme-6,scheme-9' | split: ','
+  assign icons = 'sun,chilli,starfish,citrus,smile' | split: ','
+  assign i = index | default: 1 | minus: 1
+  assign s = i | modulo: 6
+  assign n = i | modulo: 5
+-%}
+<div class="mh-ph color-{{ schemes[s] }} {{ class }}" aria-hidden="true">
+  {%- render 'mh-icon', name: icons[n] -%}
+</div>

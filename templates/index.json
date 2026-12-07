@@ -43,7 +43,10 @@
     },
     "discovery": {
       "type": "mh-brand-discovery",
-      "settings": {}
+      "settings": {
+        "signup_scheme": "scheme-3",
+        "story_scheme": "scheme-1"
+      }
     },
     "split": {
       "type": "mh-split-shop",
@@ -54,7 +57,7 @@
             "title": "Bikini",
             "collection": "bikini",
             "link_label": "Shop bikinis",
-            "color_scheme": "scheme-1"
+            "color_scheme": "scheme-7"
           }
         },
         "c2": {
@@ -63,7 +66,7 @@
             "title": "Monokini",
             "collection": "monokini",
             "link_label": "Shop monokinis",
-            "color_scheme": "scheme-1"
+            "color_scheme": "scheme-7"
           }
         }
       },
@@ -72,7 +75,8 @@
         "c2"
       ],
       "settings": {
-        "products_to_show": 6
+        "products_to_show": 6,
+        "color_scheme": "scheme-7"
       }
     },
     "look": {
@@ -97,7 +101,7 @@
         "p3"
       ],
       "settings": {
-        "color_scheme": "scheme-10"
+        "color_scheme": "scheme-4"
       }
     },
     "escape": {
@@ -144,7 +148,8 @@
         "t3"
       ],
       "settings": {
-        "collection": "swim"
+        "collection": "swim",
+        "color_scheme": "scheme-1"
       }
     },
     "social": {
@@ -189,7 +194,9 @@
         "i5",
         "i6"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-9"
+      }
     }
   },
   "order": [

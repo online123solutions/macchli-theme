@@ -35,7 +35,7 @@
               loading: 'lazy'
           }}
         {%- else -%}
-          {{ 'lifestyle-2' | placeholder_svg_tag: 'mh-placeholder' }}
+          {%- render 'mh-placeholder', index: forloop.index -%}
         {%- endif -%}
         {%- if block.settings.caption != blank -%}
           <span class="mh-social__caption">{{ block.settings.caption | escape }}</span>
@@ -80,7 +80,7 @@
   }
 
   .mh-social__tile img,
-  .mh-social__tile .mh-placeholder {
+  .mh-social__tile .mh-ph {
     width: 100%;
     height: 100%;
     object-fit: cover;
