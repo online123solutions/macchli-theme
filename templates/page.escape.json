@@ -11,8 +11,9 @@
             "subtext": "Postcards, polaroids and sun-drunk memories from the Machhli girls.",
             "button_label": "",
             "text_position": "center",
-            "overlay": 25,
-            "color_scheme": "scheme-3"
+            "overlay": 20,
+            "color_scheme": "scheme-2",
+            "default_image": "mh-photo-escape-hibiscus.jpg"
           }
         }
       },

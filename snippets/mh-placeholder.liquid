@@ -1,20 +1,34 @@
 {% doc %}
-  Colour-blocked PLACEHOLDER for an empty image slot: a brand colour scheme with a large brand icon.
-  Cycles colours and icons by index so neighbouring placeholders differ. Disappears once an image is set.
+  Image slot fallback when no image is picked in the editor:
+  a bundled brand photo (asset) if given, else a colour block with a brand icon.
+  Bundled photos come from the brand deck; replace them by picking an image in the theme editor.
 
   @param {number} [index] - Position, used to pick colour and icon
-  @param {string} [class] - Extra classes
+  @param {string} [asset] - Theme asset file name, e.g. mh-photo-bikini.jpg
+  @param {string} [alt] - Alt text for the bundled photo
+  @param {boolean} [eager] - Load immediately (first hero image)
 
   @example
-  {% render 'mh-placeholder', index: forloop.index %}
+  {% render 'mh-placeholder', index: forloop.index, asset: block.settings.default_image %}
 {% enddoc %}
-{%- liquid
-  assign schemes = 'scheme-2,scheme-3,scheme-5,scheme-8,scheme-6,scheme-9' | split: ','
-  assign icons = 'sun,chilli,starfish,citrus,smile' | split: ','
-  assign i = index | default: 1 | minus: 1
-  assign s = i | modulo: 6
-  assign n = i | modulo: 5
--%}
-<div class="mh-ph color-{{ schemes[s] }} {{ class }}" aria-hidden="true">
-  {%- render 'mh-icon', name: icons[n] -%}
-</div>
+{%- if asset != blank -%}
+  <img
+    class="mh-ph-img"
+    src="{{ asset | asset_url }}"
+    alt="{{ alt | escape }}"
+    width="736"
+    height="920"
+    {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+  >
+{%- else -%}
+  {%- liquid
+    assign schemes = 'scheme-2,scheme-3,scheme-5,scheme-8,scheme-6,scheme-9' | split: ','
+    assign icons = 'sun,chilli,starfish,citrus,smile' | split: ','
+    assign i = index | default: 1 | minus: 1
+    assign s = i | modulo: 6
+    assign n = i | modulo: 5
+  -%}
+  <div class="mh-ph color-{{ schemes[s] }}" aria-hidden="true">
+    {%- render 'mh-icon', name: icons[n] -%}
+  </div>
+{%- endif -%}

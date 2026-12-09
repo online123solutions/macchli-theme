@@ -5,9 +5,13 @@
 {%- liquid
   assign banner_image = section.settings.image | default: collection.image
   assign mobile_image = section.settings.mobile_image
+  assign has_media = false
+  if banner_image != blank or section.settings.default_image != blank
+    assign has_media = true
+  endif
 -%}
 <div
-  class="mh-coll-banner color-{{ section.settings.color_scheme }} gradient{% if banner_image != blank %} mh-coll-banner--image{% endif %} mh-coll-banner--{{ section.settings.height }}"
+  class="mh-coll-banner color-{{ section.settings.color_scheme }} gradient{% if has_media %} mh-coll-banner--image{% endif %} mh-coll-banner--{{ section.settings.height }}"
   style="--mh-overlay: {{ section.settings.overlay | divided_by: 100.0 }};"
 >
   {%- if banner_image != blank -%}
@@ -31,10 +35,14 @@
         }}
       </picture>
     </div>
+  {%- elsif section.settings.default_image != blank -%}
+    <div class="mh-coll-banner__media">
+      {%- render 'mh-placeholder', asset: section.settings.default_image, alt: collection.title, eager: true -%}
+    </div>
   {%- endif -%}
 
   <div class="mh-coll-banner__content page-width">
-    {%- if banner_image == blank and section.settings.icon != 'none' -%}
+    {%- if has_media == false and section.settings.icon != 'none' -%}
       {%- render 'mh-icon', name: section.settings.icon, class: 'mh-coll-banner__icon' -%}
     {%- endif -%}
     {%- if section.settings.eyebrow != blank -%}
@@ -69,7 +77,8 @@
 
   .mh-coll-banner__media,
   .mh-coll-banner__media picture,
-  .mh-coll-banner__media img {
+  .mh-coll-banner__media img,
+  .mh-coll-banner__media .mh-ph-img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -117,6 +126,7 @@
     { "type": "paragraph", "content": "Uses the collection's image and title. Set an image below to override it for this template." },
     { "type": "image_picker", "id": "image", "label": "Image override" },
     { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Optional portrait crop" },
+    { "type": "text", "id": "default_image", "label": "Bundled photo (used when no image is picked)", "info": "Used when the collection has no image, e.g. mh-photo-collection-florals.jpg" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Swim • Resort • Escape" },
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
     {

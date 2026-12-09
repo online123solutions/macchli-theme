@@ -72,13 +72,22 @@
               }}
             </picture>
           {%- else -%}
-            {{ 'lifestyle-2' | placeholder_svg_tag: 'mh-placeholder' }}
+            {%- liquid
+              assign eager = false
+              if forloop.first and section.index == 1
+                assign eager = true
+              endif
+            -%}
+            {%- render 'mh-placeholder', index: forloop.index, asset: block.settings.default_image, alt: block.settings.eyebrow, eager: eager -%}
           {%- endif -%}
         </div>
 
         <div class="mh-hero__content">
           {%- if block.settings.eyebrow != blank -%}
             <p class="mh-eyebrow">{{ block.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.show_logo -%}
+            <div class="mh-hero__logo">{% render 'mh-logo', width: 520 %}</div>
           {%- endif -%}
           {%- if block.settings.headline != blank -%}
             {%- if forloop.first and section.index == 1 -%}
@@ -220,10 +229,19 @@
     }
   }
 
+  .mh-hero__logo {
+    width: min(78vw, calc(52rem / var(--mh-hero-cols)));
+    color: rgb(var(--color-foreground));
+  }
+
+  .mh-hero__logo .mh-logo {
+    width: 100%;
+  }
+
   .mh-hero__media,
   .mh-hero__media picture,
   .mh-hero__media img,
-  .mh-hero__media .mh-placeholder {
+  .mh-hero__media .mh-ph {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -354,6 +372,8 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape, at least 2400px wide" },
         { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Portrait, 4:5 or 9:16. Falls back to the main image." },
+        { "type": "text", "id": "default_image", "label": "Bundled photo (used when no image is picked)", "info": "e.g. mh-photo-hero-sunset.jpg" },
+        { "type": "checkbox", "id": "show_logo", "label": "Show machhli logo", "default": false },
         { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New season" },
         { "type": "inline_richtext", "id": "headline", "label": "Headline", "default": "Indian Summer" },
         { "type": "inline_richtext", "id": "subtext", "label": "Subtext", "default": "Swim • Resort • Escape" },

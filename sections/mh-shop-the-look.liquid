@@ -25,7 +25,7 @@
             loading: 'lazy'
         }}
       {%- else -%}
-        {%- render 'mh-placeholder', index: 3 -%}
+        {%- render 'mh-placeholder', index: 3, asset: section.settings.default_image, alt: section.settings.eyebrow -%}
       {%- endif -%}
     </div>
 
@@ -255,6 +255,7 @@
   "max_blocks": 4,
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Lifestyle image", "info": "Portrait 4:5" },
+    { "type": "text", "id": "default_image", "label": "Bundled photo (used when no image is picked)", "info": "e.g. mh-photo-look-fruit-stand.jpg" },
     { "type": "checkbox", "id": "image_right", "label": "Image on the right (desktop)", "default": false },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop as a set" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Get the look" },

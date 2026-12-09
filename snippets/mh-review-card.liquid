@@ -25,11 +25,13 @@
     assign names = 'Aanya|Meher|Zoya' | split: '|'
     assign cities = 'Mumbai|Bengaluru|Delhi' | split: '|'
     assign trips = 'Gokarna|Andamans|Goa' | split: '|'
+    assign sample_photos = 'mh-photo-escape-thali.jpg|mh-photo-escape-fruits.jpg|mh-photo-escape-lounger.jpg' | split: '|'
     assign i = index | minus: 1 | modulo: 3
     assign quote = samples[i]
     assign name = names[i] | append: ' (sample)'
     assign city = cities[i]
     assign trip = trips[i]
+    assign sample_photo = sample_photos[i]
     assign stars = 5
   endif
 -%}
@@ -43,7 +45,7 @@
       }}
     {%- else -%}
       {%- assign ph_index = index | plus: 1 -%}
-      {%- render 'mh-placeholder', index: ph_index -%}
+      {%- render 'mh-placeholder', index: ph_index, asset: sample_photo, alt: trip -%}
     {%- endif -%}
     {%- if trip != blank -%}
       <span class="mh-polaroid__stamp">{{ trip | escape }}</span>

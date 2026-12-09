@@ -246,7 +246,7 @@
           }
         }
       },
-      "mh_use_svg_logos": false,
+      "mh_use_svg_logos": true,
       "mh_use_clarendon": false,
       "mh_system_body_font": true,
       "mh_heading_tracking": -2,
@@ -260,7 +260,7 @@
       "mh_ocean": "#2C3792",
       "mh_lime": "#CCE310",
       "mh_sand": "#F4F1EA",
-      "mh_use_svg_icons": false
+      "mh_use_svg_icons": true
     }
   }
 }

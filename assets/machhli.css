@@ -508,3 +508,21 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   position: absolute;
   inset: 0;
 }
+
+/* Bundled brand photos used as image defaults */
+.mh-ph-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mh-polaroid__photo .mh-ph-img,
+.mh-split__media .mh-ph-img,
+.mh-look__media .mh-ph-img,
+.mh-social__tile .mh-ph-img,
+.mh-hero__media .mh-ph-img,
+.mh-coll-banner__media .mh-ph-img {
+  position: absolute;
+  inset: 0;
+}

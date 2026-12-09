@@ -6,36 +6,55 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "eyebrow": "New season",
-            "headline": "Indian Summer",
-            "subtext": "Swim • Resort • Escape",
+            "default_image": "mh-photo-swim-headscarf.jpg",
+            "eyebrow": "",
+            "headline": "Swim",
+            "subtext": "",
             "button_label": "Shop swim",
             "button_link": "shopify://collections/swim",
-            "text_position": "center",
-            "overlay": 20,
-            "color_scheme": "scheme-2"
+            "text_position": "bottom-center",
+            "overlay": 15,
+            "color_scheme": "scheme-2",
+            "show_logo": false
           }
         },
         "s2": {
           "type": "slide",
           "settings": {
-            "eyebrow": "Resort",
-            "headline": "Sun Drunk",
-            "subtext": "Sarongs, cover-ups and everything after the swim",
-            "button_label": "Shop resort",
-            "button_link": "shopify://collections/resort",
-            "text_position": "bottom-left",
-            "overlay": 20,
-            "color_scheme": "scheme-3"
+            "default_image": "mh-photo-hero-sunset.jpg",
+            "eyebrow": "",
+            "headline": "",
+            "subtext": "Swim • Resort • Escape",
+            "button_label": "",
+            "text_position": "center",
+            "overlay": 10,
+            "color_scheme": "scheme-2",
+            "show_logo": true
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "default_image": "mh-photo-escape-red-glasses.jpg",
+            "eyebrow": "",
+            "headline": "Escape",
+            "subtext": "",
+            "button_label": "Our escapes",
+            "button_link": "shopify://pages/escape",
+            "text_position": "bottom-center",
+            "overlay": 15,
+            "color_scheme": "scheme-2",
+            "show_logo": false
           }
         }
       },
       "block_order": [
         "s1",
-        "s2"
+        "s2",
+        "s3"
       ],
       "settings": {
-        "layout": "slideshow",
+        "layout": "collage",
         "height": "full",
         "autoplay": false,
         "autoplay_speed": 6
@@ -57,7 +76,8 @@
             "title": "Bikini",
             "collection": "bikini",
             "link_label": "Shop bikinis",
-            "color_scheme": "scheme-7"
+            "color_scheme": "scheme-7",
+            "default_image": "mh-photo-bikini.jpg"
           }
         },
         "c2": {
@@ -66,7 +86,8 @@
             "title": "Monokini",
             "collection": "monokini",
             "link_label": "Shop monokinis",
-            "color_scheme": "scheme-7"
+            "color_scheme": "scheme-7",
+            "default_image": "mh-photo-monokini.jpg"
           }
         }
       },
@@ -101,7 +122,8 @@
         "p3"
       ],
       "settings": {
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-4",
+        "default_image": "mh-photo-look-fruit-stand.jpg"
       }
     },
     "escape": {
@@ -157,32 +179,41 @@
       "blocks": {
         "i1": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "default_image": "mh-photo-social-blue.jpg"
+          }
         },
         "i2": {
           "type": "image",
           "settings": {
-            "caption": "Swim"
+            "caption": "Swim",
+            "default_image": "mh-photo-social-candy.jpg"
           }
         },
         "i3": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "default_image": "mh-photo-social-flipflops.jpg"
+          }
         },
         "i4": {
           "type": "image",
           "settings": {
-            "caption": "Resort"
+            "caption": "Resort",
+            "default_image": "mh-photo-social-scarf.jpg"
           }
         },
         "i5": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "default_image": "mh-photo-social-soda.jpg"
+          }
         },
         "i6": {
           "type": "image",
           "settings": {
-            "caption": "Escape"
+            "caption": "Escape",
+            "default_image": "mh-photo-social-conch.jpg"
           }
         }
       },
