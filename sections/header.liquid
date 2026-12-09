@@ -202,6 +202,55 @@
       assign language_selector = true
     endif
   -%}
+  {%- if section.settings.mh_bar -%}
+    {%- comment -%} Machhli bar: hamburger | SWIM · RESORT · ESCAPE | cart, no logo (logo lives in the hero). {%- endcomment -%}
+    <header class="header mh-bar page-width{% if section.settings.menu != blank %} header--has-menu{% endif %}">
+      {%- if section.settings.menu != blank -%}
+        {%- render 'header-drawer', show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links -%}
+      {%- endif -%}
+      <nav class="mh-bar__nav" aria-label="Main">
+        <ul class="mh-bar__list list-unstyled" role="list">
+          {%- liquid
+            assign defaults = '/collections/swim|/collections/resort|/pages/escape' | split: '|'
+          -%}
+          {%- for i in (1..3) -%}
+            {%- liquid
+              assign label_key = 'nav_' | append: i | append: '_label'
+              assign url_key = 'nav_' | append: i | append: '_url'
+              assign label = section.settings[label_key]
+              assign idx = i | minus: 1
+              assign url = section.settings[url_key] | default: defaults[idx]
+            -%}
+            {%- if label != blank -%}
+              <li>
+                <a href="{{ url }}" class="mh-bar__link{% if request.path == url %} is-active{% endif %}"{% if request.path == url %} aria-current="page"{% endif %}>
+                  {{- label | escape -}}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </nav>
+      <div class="header__icons">
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+        {% if cart == empty %}
+          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
+        {% else %}
+          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+        {% endif %}
+        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+        {%- if cart != empty -%}
+          <div class="cart-count-bubble">
+            {%- if cart.item_count < 100 -%}
+              <span aria-hidden="true">{{ cart.item_count }}</span>
+            {%- endif -%}
+            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+          </div>
+        {%- endif -%}
+      </a>
+      </div>
+    </header>
+  {%- else -%}
   <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}{% if section.settings.show_nav_mobile %} mh-nav-mobile{% endif %}{% if section.settings.show_drawer_desktop %} mh-drawer-desktop{% endif %}">
     {%- liquid
       assign render_search_left = false
@@ -339,6 +388,7 @@
       </a>
     </div>
   </header>
+  {%- endif -%}
 </{{ header_tag }}>
 
 {%- if settings.cart_type == 'notification' -%}
@@ -526,6 +576,23 @@
   "class": "section-header",
   "max_blocks": 3,
   "settings": [
+    {
+      "type": "header",
+      "content": "Machhli bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "mh_bar",
+      "default": true,
+      "label": "Use Machhli bar (hamburger, 3 links, cart; no logo)",
+      "info": "Turn off to use the standard header with logo and the menu below."
+    },
+    { "type": "text", "id": "nav_1_label", "label": "Link 1 label", "default": "Swim" },
+    { "type": "url", "id": "nav_1_url", "label": "Link 1", "info": "Defaults to /collections/swim" },
+    { "type": "text", "id": "nav_2_label", "label": "Link 2 label", "default": "Resort" },
+    { "type": "url", "id": "nav_2_url", "label": "Link 2", "info": "Defaults to /collections/resort" },
+    { "type": "text", "id": "nav_3_label", "label": "Link 3 label", "default": "Escape" },
+    { "type": "url", "id": "nav_3_url", "label": "Link 3", "info": "Defaults to /pages/escape (reviews)" },
     {
       "type": "select",
       "id": "logo_position",

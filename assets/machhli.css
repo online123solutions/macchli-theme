@@ -526,3 +526,62 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   position: absolute;
   inset: 0;
 }
+
+/* ---------- Machhli bar header: HAM | SWIM  RESORT  ESCAPE | CART ---------- */
+.header.mh-bar {
+  display: grid;
+  grid-template-columns: 4.4rem 1fr 4.4rem;
+  grid-template-areas: none;
+  align-items: center;
+  column-gap: 0.8rem;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+.mh-bar header-drawer {
+  margin-left: 0;
+  grid-area: auto;
+}
+
+.mh-bar .header__icons {
+  grid-area: auto;
+  justify-content: flex-end;
+}
+
+.mh-bar__list {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .mh-bar__list {
+    justify-content: space-evenly;
+  }
+}
+
+.mh-bar__link {
+  display: block;
+  padding: 1.2rem 0.4rem;
+  font-weight: 500;
+  font-size: 1.2rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgb(var(--color-foreground));
+}
+
+@media screen and (min-width: 750px) {
+  .mh-bar__link {
+    font-size: 1.3rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+.mh-bar__link:hover,
+.mh-bar__link.is-active {
+  text-decoration: underline;
+  text-underline-offset: 0.5rem;
+}

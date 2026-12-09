@@ -116,6 +116,16 @@
     {%- endfor -%}
   </div>
 
+  {%- if section.settings.show_brand -%}
+    <div class="mh-hero__brand" style="--mh-brand-width: {{ section.settings.brand_width }}vw; color: {{ section.settings.brand_color }};">
+      {%- if section.index == 1 -%}<h1 class="visually-hidden">{{ shop.name }}</h1>{%- endif -%}
+      {%- render 'mh-logo', width: 1200 -%}
+      {%- if section.settings.brand_tagline != blank -%}
+        <p class="mh-hero__brand-tagline">{{ section.settings.brand_tagline | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
   {%- if slide_count > 1 -%}
     <div class="mh-hero__dots{% if section.settings.layout == 'collage' %} mh-hero__dots--mobile{% endif %}">
       {%- for block in section.blocks -%}
@@ -227,6 +237,38 @@
     .mh-hero__dots--mobile {
       display: none;
     }
+  }
+
+  .mh-hero__brand {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    pointer-events: none;
+    text-align: center;
+    filter: drop-shadow(0 0.4rem 1.6rem rgba(var(--mh-cocoa), 0.35));
+  }
+
+  .mh-hero__brand .mh-logo {
+    width: min(92vw, calc(var(--mh-brand-width) * 1.6));
+    color: inherit;
+  }
+
+  @media screen and (min-width: 750px) {
+    .mh-hero__brand .mh-logo {
+      width: var(--mh-brand-width);
+    }
+  }
+
+  .mh-hero__brand-tagline {
+    margin: 0;
+    font-weight: 500;
+    font-size: clamp(1.4rem, 1.6vw, 2.2rem);
+    letter-spacing: 0.08em;
   }
 
   .mh-hero__logo {
@@ -348,6 +390,12 @@
       ],
       "default": "full"
     },
+    { "type": "header", "content": "Big logo" },
+    { "type": "checkbox", "id": "show_brand", "label": "Show big machhli logo across the hero", "default": true },
+    { "type": "range", "id": "brand_width", "label": "Logo width (desktop)", "min": 20, "max": 90, "step": 5, "unit": "%", "default": 55 },
+    { "type": "text", "id": "brand_tagline", "label": "Line under the logo", "default": "Swim • Resort • Escape" },
+    { "type": "color", "id": "brand_color", "label": "Logo colour", "default": "#FFFFFF" },
+    { "type": "header", "content": "Slides" },
     {
       "type": "checkbox",
       "id": "autoplay",

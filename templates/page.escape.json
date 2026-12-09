@@ -24,7 +24,8 @@
         "layout": "slideshow",
         "height": "medium",
         "autoplay": false,
-        "autoplay_speed": 6
+        "autoplay_speed": 6,
+        "show_brand": false
       }
     },
     "wall": {

@@ -8,9 +8,9 @@
           "settings": {
             "default_image": "mh-photo-swim-headscarf.jpg",
             "eyebrow": "",
-            "headline": "Swim",
+            "headline": "",
             "subtext": "",
-            "button_label": "Shop swim",
+            "button_label": "",
             "button_link": "shopify://collections/swim",
             "text_position": "bottom-center",
             "overlay": 15,
@@ -24,12 +24,12 @@
             "default_image": "mh-photo-hero-sunset.jpg",
             "eyebrow": "",
             "headline": "",
-            "subtext": "Swim • Resort • Escape",
+            "subtext": "",
             "button_label": "",
             "text_position": "center",
-            "overlay": 10,
+            "overlay": 15,
             "color_scheme": "scheme-2",
-            "show_logo": true
+            "show_logo": false
           }
         },
         "s3": {
@@ -37,9 +37,9 @@
           "settings": {
             "default_image": "mh-photo-escape-red-glasses.jpg",
             "eyebrow": "",
-            "headline": "Escape",
+            "headline": "",
             "subtext": "",
-            "button_label": "Our escapes",
+            "button_label": "",
             "button_link": "shopify://pages/escape",
             "text_position": "bottom-center",
             "overlay": 15,
@@ -57,7 +57,11 @@
         "layout": "collage",
         "height": "full",
         "autoplay": false,
-        "autoplay_speed": 6
+        "autoplay_speed": 6,
+        "show_brand": true,
+        "brand_width": 55,
+        "brand_tagline": "Swim • Resort • Escape",
+        "brand_color": "#FFFFFF"
       }
     },
     "discovery": {
