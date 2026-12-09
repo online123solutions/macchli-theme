@@ -630,3 +630,17 @@ details[open] > summary .mh-bar__text--close {
   top: 0.2rem;
   right: -0.8rem;
 }
+
+.mh-bar .header__icon,
+.mh-bar .header__icon:hover {
+  text-decoration: none;
+}
+
+.mh-bar .header__icon--summary .mh-bar__text--close,
+.mh-bar details[open] > .header__icon--summary .mh-bar__text--open {
+  display: none;
+}
+
+.mh-bar details[open] > .header__icon--summary .mh-bar__text--close {
+  display: inline;
+}
