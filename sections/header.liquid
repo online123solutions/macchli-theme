@@ -232,12 +232,14 @@
         </ul>
       </nav>
       <div class="header__icons">
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
-        {% if cart == empty %}
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset mh-bar__cart" id="cart-icon-bubble">
+        {%- if section.settings.cart_text != blank -%}
+          <span class="mh-bar__text">{{ section.settings.cart_text | escape }}</span>
+        {%- elsif cart == empty -%}
           <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
-        {% else %}
+        {%- else -%}
           <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-        {% endif %}
+        {%- endif -%}
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
         {%- if cart != empty -%}
           <div class="cart-count-bubble">
@@ -587,6 +589,8 @@
       "label": "Use Machhli bar (hamburger, 3 links, cart; no logo)",
       "info": "Turn off to use the standard header with logo and the menu below."
     },
+    { "type": "text", "id": "menu_text", "label": "Menu button text", "default": "Ham", "info": "Leave empty to show the hamburger icon instead" },
+    { "type": "text", "id": "cart_text", "label": "Cart button text", "default": "Cart", "info": "Leave empty to show the cart icon instead" },
     { "type": "text", "id": "nav_1_label", "label": "Link 1 label", "default": "Swim" },
     { "type": "url", "id": "nav_1_url", "label": "Link 1", "info": "Defaults to /collections/swim" },
     { "type": "text", "id": "nav_2_label", "label": "Link 2 label", "default": "Resort" },

@@ -11,7 +11,7 @@
         "menu": "main-menu",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "always",
-        "show_line_separator": true,
+        "show_line_separator": false,
         "enable_country_selector": false,
         "enable_language_selector": false,
         "mobile_logo_position": "center",
@@ -23,12 +23,14 @@
         "mobile_logo_width": 112,
         "show_drawer_desktop": true,
         "show_nav_mobile": true,
-        "transparent_on_home": false,
+        "transparent_on_home": true,
         "transparent_text_color": "#FFFFFF",
         "mh_bar": true,
         "nav_1_label": "Swim",
         "nav_2_label": "Resort",
-        "nav_3_label": "Escape"
+        "nav_3_label": "Escape",
+        "menu_text": "Ham",
+        "cart_text": "Cart"
       }
     }
   },

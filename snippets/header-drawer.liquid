@@ -21,10 +21,15 @@
       class="header__icon header__icon--menu header__icon--summary link focus-inset"
       aria-label="{{ 'sections.header.menu' | t }}"
     >
-      <span>
-        {{- 'icon-hamburger.svg' | inline_asset_content -}}
-        {{- 'icon-close.svg' | inline_asset_content -}}
-      </span>
+      {%- if section.settings.mh_bar and section.settings.menu_text != blank -%}
+        <span class="mh-bar__text mh-bar__text--open">{{ section.settings.menu_text | escape }}</span>
+        <span class="mh-bar__text mh-bar__text--close">{{ 'accessibility.close' | t }}</span>
+      {%- else -%}
+        <span>
+          {{- 'icon-hamburger.svg' | inline_asset_content -}}
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+      {%- endif -%}
     </summary>
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
