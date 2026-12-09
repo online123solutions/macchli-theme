@@ -190,7 +190,6 @@
         "i2": {
           "type": "image",
           "settings": {
-            "caption": "Swim",
             "default_image": "mh-photo-social-candy.jpg"
           }
         },
@@ -203,7 +202,6 @@
         "i4": {
           "type": "image",
           "settings": {
-            "caption": "Resort",
             "default_image": "mh-photo-social-scarf.jpg"
           }
         },
@@ -216,7 +214,6 @@
         "i6": {
           "type": "image",
           "settings": {
-            "caption": "Escape",
             "default_image": "mh-photo-social-conch.jpg"
           }
         }
@@ -230,7 +227,9 @@
         "i6"
       ],
       "settings": {
-        "color_scheme": "scheme-9"
+        "color_scheme": "scheme-9",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },
