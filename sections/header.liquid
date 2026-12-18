@@ -235,10 +235,8 @@
       <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset mh-bar__cart" id="cart-icon-bubble">
         {%- if section.settings.cart_text != blank -%}
           <span class="mh-bar__text">{{ section.settings.cart_text | escape }}</span>
-        {%- elsif cart == empty -%}
-          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
         {%- else -%}
-          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+          <span class="svg-wrapper">{{ 'icon-mh-bag.svg' | inline_asset_content }}</span>
         {%- endif -%}
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
         {%- if cart != empty -%}

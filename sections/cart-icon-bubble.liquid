@@ -1,8 +1,5 @@
-{% if cart == empty %}
-  <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
-{% else %}
-  <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-{% endif %}
+{%- comment -%} Machhli: same bag icon as the header bar, so it doesn't change after add to cart {%- endcomment -%}
+<span class="svg-wrapper">{{ 'icon-mh-bag.svg' | inline_asset_content }}</span>
 
 <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
 {%- if cart != empty -%}

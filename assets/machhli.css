@@ -626,10 +626,6 @@ details[open] > summary .mh-bar__text--close {
   position: relative;
 }
 
-.mh-bar__cart .cart-count-bubble {
-  top: 0.2rem;
-  right: -0.8rem;
-}
 
 .mh-bar .header__icon,
 .mh-bar .header__icon:hover {
@@ -656,7 +652,20 @@ details[open] > summary .mh-bar__text--close {
   text-shadow: 0 0.1rem 0.6rem rgba(0, 0, 0, 0.35);
 }
 
-/* ---------- Bar header icons (hamburger / cart) ---------- */
+/* ---------- Bar header icons (hamburger / cart): 2px strokes to sit with the bold nav text ---------- */
+.mh-bar .header__icon .icon,
+.mh-bar .header__icon--cart .icon {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.mh-bar__cart .cart-count-bubble {
+  top: 0.4rem;
+  right: 0;
+  bottom: auto;
+  left: auto;
+}
+
 .section-header:not(.scrolled-past-header) .mh-transparent:not(:has(.header__search details[open])) .mh-bar .header__icon svg {
   filter: drop-shadow(0 0.1rem 0.4rem rgba(0, 0, 0, 0.35));
 }
