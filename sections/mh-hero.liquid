@@ -16,7 +16,7 @@
 -%}
 
 <mh-hero
-  class="mh-hero mh-hero--{{ section.settings.layout }}{% if slide_count > 1 %} mh-hero--multi{% endif %}"
+  class="mh-hero mh-hero--{{ section.settings.layout }}{% if slide_count > 1 %} mh-hero--multi{% endif %}{% if section.settings.motion %} mh-hero--motion{% endif %}"
   style="--mh-hero-height: {{ hero_height }}; --mh-hero-cols: {{ slide_count | at_least: 1 }};"
   data-autoplay="{% if section.settings.autoplay and section.settings.layout == 'slideshow' %}{{ section.settings.autoplay_speed | times: 1000 }}{% endif %}"
 >
@@ -153,6 +153,7 @@
           this.track = this.querySelector('.mh-hero__track');
           this.slides = [...this.querySelectorAll('.mh-hero__slide')];
           this.dots = [...this.querySelectorAll('.mh-hero__dot')];
+          this.initMotion();
           if (this.slides.length < 2) return;
 
           this.dots.forEach((dot) => dot.addEventListener('click', () => this.go(+dot.dataset.index)));
@@ -179,6 +180,49 @@
         disconnectedCallback() {
           clearInterval(this.timer);
           this.observer?.disconnect();
+          if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
+        }
+
+        // Feeds CSS variables: --mx/--my = pointer position (-1..1), --mh-scroll = how far the hero is scrolled away (0..1)
+        initMotion() {
+          if (!this.classList.contains('mh-hero--motion')) return;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+          let frame = 0;
+          let mx = 0;
+          let my = 0;
+          let sy = 0;
+          const apply = () => {
+            frame = 0;
+            this.style.setProperty('--mx', mx.toFixed(3));
+            this.style.setProperty('--my', my.toFixed(3));
+            this.style.setProperty('--mh-scroll', sy.toFixed(3));
+          };
+          const queue = () => {
+            if (!frame) frame = requestAnimationFrame(apply);
+          };
+
+          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            this.addEventListener('pointermove', (e) => {
+              const r = this.getBoundingClientRect();
+              mx = ((e.clientX - r.left) / r.width) * 2 - 1;
+              my = ((e.clientY - r.top) / r.height) * 2 - 1;
+              queue();
+            });
+            this.addEventListener('pointerleave', () => {
+              mx = 0;
+              my = 0;
+              queue();
+            });
+          }
+
+          this.onScroll = () => {
+            const r = this.getBoundingClientRect();
+            sy = Math.min(Math.max(-r.top / r.height, 0), 1);
+            queue();
+          };
+          window.addEventListener('scroll', this.onScroll, { passive: true });
+          this.onScroll();
         }
 
         go(i) {
@@ -360,6 +404,70 @@
   .mh-hero__dot[aria-current] {
     background: rgb(var(--mh-sand));
   }
+
+  /* ---------- Subtle motion (off for people who reduce motion) ----------
+     Separate properties so effects stack: entrance = `scale` on the media box,
+     hover = `scale` on the image, pointer parallax = `translate` on the image and logo,
+     scroll = `transform`/opacity on the brand wrapper. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mh-hero--motion .mh-hero__media {
+      animation: mh-hero-zoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .mh-hero--motion .mh-hero__slide:nth-child(2) .mh-hero__media {
+      animation-delay: 0.12s;
+    }
+
+    .mh-hero--motion .mh-hero__slide:nth-child(3) .mh-hero__media {
+      animation-delay: 0.24s;
+    }
+
+    .mh-hero--motion .mh-hero__media img {
+      scale: 1.06;
+      translate: calc(var(--mx, 0) * -1.5%) calc(var(--my, 0) * -1.5%);
+      transition: translate 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .mh-hero--motion .mh-hero__media::after {
+      transition: opacity 0.8s ease;
+    }
+
+    .mh-hero--motion .mh-hero__slide:hover .mh-hero__media img {
+      scale: 1.1;
+    }
+
+    .mh-hero--motion .mh-hero__slide:hover .mh-hero__media::after {
+      opacity: 0.4;
+    }
+
+    .mh-hero--motion .mh-hero__brand {
+      opacity: calc(1 - var(--mh-scroll, 0) * 0.9);
+      transform: translateY(calc(var(--mh-scroll, 0) * -8rem));
+    }
+
+    .mh-hero--motion .mh-hero__brand .mh-logo {
+      animation: mh-hero-rise 1.1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      translate: calc(var(--mx, 0) * 1.2rem) calc(var(--my, 0) * 0.8rem);
+      transition: translate 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .mh-hero--motion .mh-hero__brand-tagline {
+      animation: mh-hero-rise 1.1s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+
+  @keyframes mh-hero-zoom {
+    from {
+      scale: 1.15;
+    }
+  }
+
+  @keyframes mh-hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(2.4rem);
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -408,6 +516,13 @@
       "label": "Show slide dots",
       "info": "In collage layout, dots only appear on mobile, where the images become a swipeable slideshow",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "motion",
+      "label": "Subtle motion",
+      "info": "Images ease in on load, react gently to the mouse and to hover, and the logo fades as you scroll. Turned off automatically for visitors who reduce motion.",
+      "default": true
     },
     {
       "type": "range",
