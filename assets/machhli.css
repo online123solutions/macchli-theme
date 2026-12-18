@@ -711,6 +711,11 @@ details[open] > summary .mh-bar__text--close {
   text-transform: uppercase;
 }
 
+/* Search box at the top of the drawer; Dawn's grid is 2 rows (menu, utilities), the bar adds search above */
+.mh-bar .menu-drawer__navigation-container {
+  grid-template-rows: auto 1fr auto;
+}
+
 /* Search box at the top of the drawer */
 .mh-drawer-search {
   position: relative;
