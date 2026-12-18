@@ -30,7 +30,7 @@
         "m3"
       ],
       "settings": {
-        "speed": 60,
+        "speed": 65,
         "separator": "✦",
         "color_scheme": "scheme-1",
         "show_line_separator": true
