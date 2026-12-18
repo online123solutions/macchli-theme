@@ -2,28 +2,38 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "announcement-bar": {
-      "type": "announcement-bar",
+    "mh-marquee": {
+      "type": "mh-marquee",
       "blocks": {
-        "launch": {
-          "type": "announcement",
+        "m1": {
+          "type": "message",
           "settings": {
-            "text": "Launching soon · Swimwear & resortwear for Indian summers",
-            "link": ""
+            "text": "Launching soon"
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "text": "Swimwear & resortwear for Indian summers"
+          }
+        },
+        "m3": {
+          "type": "message",
+          "settings": {
+            "text": "Be first in the water"
           }
         }
       },
       "block_order": [
-        "launch"
+        "m1",
+        "m2",
+        "m3"
       ],
       "settings": {
-        "auto_rotate": false,
-        "change_slides_speed": 5,
+        "speed": 35,
+        "separator": "✦",
         "color_scheme": "scheme-1",
-        "show_line_separator": true,
-        "show_social": false,
-        "enable_country_selector": false,
-        "enable_language_selector": false
+        "show_line_separator": true
       }
     },
     "header": {
@@ -57,7 +67,7 @@
     }
   },
   "order": [
-    "announcement-bar",
+    "mh-marquee",
     "header"
   ]
 }

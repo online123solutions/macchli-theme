@@ -1,0 +1,155 @@
+{%- comment -%}
+  Moving announcement bar: messages scroll right to left in a seamless loop.
+  The messages are repeated so one group is always wider than the screen; the track holds two
+  identical groups and slides by exactly one group (-50%), so the loop has no jump.
+  Pauses on hover/focus; stays still for people who turn off motion.
+{%- endcomment -%}
+{%- capture mh_items -%}
+  {%- for block in section.blocks -%}
+    <span class="mh-marquee__item" {{ block.shopify_attributes }}>
+      {%- if block.settings.link != blank -%}
+        <a href="{{ block.settings.link }}" class="mh-marquee__link">{{ block.settings.text | escape }}</a>
+      {%- else -%}
+        {{- block.settings.text | escape -}}
+      {%- endif -%}
+    </span>
+    <span class="mh-marquee__sep" aria-hidden="true">{{ section.settings.separator | escape }}</span>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="mh-marquee color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} mh-marquee--border{% endif %}"
+    style="--mh-marquee-duration: {{ section.settings.speed }}s;"
+    role="region"
+    aria-label="{{ 'sections.announcements.announcement_bar' | t }}"
+  >
+    <div class="mh-marquee__track">
+      {%- for i in (1..2) -%}
+        <div class="mh-marquee__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
+          {%- for r in (1..4) -%}<span class="mh-marquee__copy">{{ mh_items }}</span>{%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .mh-marquee {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .mh-marquee--border {
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.2);
+  }
+
+  .mh-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: mh-marquee var(--mh-marquee-duration, 30s) linear infinite;
+  }
+
+  .mh-marquee:hover .mh-marquee__track,
+  .mh-marquee:focus-within .mh-marquee__track {
+    animation-play-state: paused;
+  }
+
+  .mh-marquee__group,
+  .mh-marquee__copy {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .mh-marquee__item,
+  .mh-marquee__sep {
+    padding: 1rem 0;
+    font-family: var(--font-body-family);
+    font-style: var(--font-body-style);
+    font-weight: 500;
+    font-size: 1.2rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground));
+  }
+
+  .mh-marquee__sep {
+    padding-left: 2.4rem;
+    padding-right: 2.4rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .mh-marquee__item,
+    .mh-marquee__sep {
+      font-size: 1.4rem;
+    }
+
+    .mh-marquee__sep {
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+
+  .mh-marquee__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .mh-marquee__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+
+  @keyframes mh-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* No motion: show the messages once, centred and still */
+  @media (prefers-reduced-motion: reduce) {
+    .mh-marquee__track {
+      animation: none;
+      width: auto;
+      justify-content: center;
+    }
+
+    .mh-marquee__group[aria-hidden],
+    .mh-marquee__copy + .mh-marquee__copy,
+    .mh-marquee__copy > .mh-marquee__sep:last-child {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Machhli moving bar",
+  "tag": "section",
+  "class": "section-mh-marquee",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "range", "id": "speed", "label": "Time for one loop", "min": 10, "max": 80, "step": 5, "unit": "s", "default": 35, "info": "Higher is slower" },
+    { "type": "text", "id": "separator", "label": "Separator between messages", "default": "✦" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" },
+    { "type": "checkbox", "id": "show_line_separator", "label": "Line under the bar", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Launching soon" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Machhli moving bar",
+      "blocks": [{ "type": "message" }]
+    }
+  ]
+}
+{% endschema %}
