@@ -641,9 +641,11 @@ details[open] > summary .mh-bar__text--close {
   display: inline;
 }
 
-/* Thin rule under the bar; follows the text colour (white over the hero, dark once solid) */
-.header.mh-bar {
-  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.6);
+/* Thin rule under the bar, edge to edge: on the full-width wrapper, not the page-width header.
+   An inset shadow, because the transparent-header rule clears the wrapper's border colour.
+   Follows the text colour: white over the hero, dark once solid. */
+.header-wrapper:has(> .mh-bar) {
+  box-shadow: inset 0 -0.1rem 0 rgba(var(--color-foreground), 0.6);
 }
 
 /* Keep the white text readable over bright hero photos */
