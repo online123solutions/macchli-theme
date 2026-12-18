@@ -34,6 +34,23 @@
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
+          {%- if section.settings.mh_bar -%}
+            <form action="{{ routes.search_url }}" method="get" role="search" class="mh-drawer-search">
+              <label class="visually-hidden" for="MhDrawerSearch-{{ section.id }}">{{ 'general.search.search' | t }}</label>
+              <input
+                id="MhDrawerSearch-{{ section.id }}"
+                class="mh-drawer-search__input"
+                type="search"
+                name="q"
+                placeholder="{{ 'general.search.search' | t }}"
+                autocomplete="off"
+              >
+              <input type="hidden" name="options[prefix]" value="last">
+              <button type="submit" class="mh-drawer-search__button" aria-label="{{ 'general.search.search' | t }}">
+                <span class="svg-wrapper">{{- 'icon-search.svg' | inline_asset_content -}}</span>
+              </button>
+            </form>
+          {%- endif -%}
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
               {%- for link in section.settings.menu.links -%}
@@ -152,12 +169,15 @@
           </nav>
           <div class="menu-drawer__utility-links">
             {%- comment -%} Machhli: header sections allow one menu setting, so the drawer reads the footer menu directly. {%- endcomment -%}
-            {%- if linklists.footer.links.size > 0 -%}
-              <ul class="list-unstyled mh-drawer-secondary" role="list">
-                {%- for link in linklists.footer.links -%}
-                  <li><a href="{{ link.url }}" class="link link--text">{{ link.title | escape }}</a></li>
-                {%- endfor -%}
-              </ul>
+            {%- capture mh_secondary -%}
+              {%- for link in linklists.footer.links -%}
+                {%- comment -%} The bar layout has its own search box at the top of the drawer {%- endcomment -%}
+                {%- if section.settings.mh_bar and link.url == routes.search_url -%}{%- continue -%}{%- endif -%}
+                <li><a href="{{ link.url }}" class="link link--text">{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            {%- endcapture -%}
+            {%- if mh_secondary != blank -%}
+              <ul class="list-unstyled mh-drawer-secondary" role="list">{{ mh_secondary }}</ul>
             {%- endif -%}
             {%- if show_country_selector or show_language_selector -%}
               <div class="menu-drawer__localization header-localization">

@@ -651,7 +651,142 @@ details[open] > summary .mh-bar__text--close {
 }
 
 /* Keep the white text readable over bright hero photos */
-.section-header:not(.scrolled-past-header) .mh-transparent:not(:has(details[open])) .mh-bar__link,
-.section-header:not(.scrolled-past-header) .mh-transparent:not(:has(details[open])) .mh-bar__text {
+.section-header:not(.scrolled-past-header) .mh-transparent:not(:has(.header__search details[open])) .mh-bar__link,
+.section-header:not(.scrolled-past-header) .mh-transparent:not(:has(.header__search details[open])) .mh-bar__text {
   text-shadow: 0 0.1rem 0.6rem rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Bar header icons (hamburger / cart) ---------- */
+.section-header:not(.scrolled-past-header) .mh-transparent:not(:has(.header__search details[open])) .mh-bar .header__icon svg {
+  filter: drop-shadow(0 0.1rem 0.4rem rgba(0, 0, 0, 0.35));
+}
+
+/* Dawn dims the page with the header's text colour, which is white over the hero: use cocoa instead */
+.mh-bar .header__icon--menu[aria-expanded='true']::before {
+  background: rgba(var(--mh-cocoa), 0.35);
+}
+
+/* ---------- Menu drawer: narrower, see-through sand with blur ---------- */
+.mh-bar .menu-drawer {
+  width: min(32rem, 80vw);
+  background: rgba(var(--color-background), 0.72);
+  -webkit-backdrop-filter: blur(1.6rem) saturate(1.2);
+  backdrop-filter: blur(1.6rem) saturate(1.2);
+  filter: none;
+  border-right: 0.1rem solid rgba(var(--color-background), 0.4);
+}
+
+.mh-bar .menu-drawer__submenu,
+.mh-bar .menu-drawer__utility-links {
+  background: transparent;
+}
+
+/* Drawer type matches the bar: uppercase, tracked, bold */
+.mh-bar .menu-drawer__menu-item,
+.mh-bar .menu-drawer__close-button {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-top: 1.4rem;
+  padding-bottom: 1.4rem;
+}
+
+.mh-bar .menu-drawer__menu-item--active {
+  background: rgba(var(--color-foreground), 0.06);
+}
+
+.mh-bar .mh-drawer-secondary a {
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Search box at the top of the drawer */
+.mh-drawer-search {
+  position: relative;
+  margin: 2rem 3rem 1.2rem;
+}
+
+.mh-drawer-search__input {
+  width: 100%;
+  padding: 1.2rem 4.4rem 1.2rem 0;
+  border: 0;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.5);
+  border-radius: 0;
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-body-family);
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mh-drawer-search__input::placeholder {
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+.mh-drawer-search__input:focus {
+  outline: none;
+  border-bottom-color: rgb(var(--color-foreground));
+}
+
+.mh-drawer-search__input:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0.3rem;
+}
+
+.mh-drawer-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.mh-drawer-search__button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+}
+
+.mh-drawer-search__button .svg-wrapper,
+.mh-drawer-search__button svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* ---------- Cart drawer: same type as the header bar instead of the slab heading font ---------- */
+cart-drawer :is(.drawer__heading, .cart__empty-text, .cart__login-title, .totals__total, .cart-item__name) {
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+cart-drawer :is(.drawer__heading, .cart__empty-text, .totals__total) {
+  font-size: 1.6rem;
+}
+
+cart-drawer .cart__login-title {
+  font-size: 1.4rem;
+}
+
+cart-drawer .cart-item__name {
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+}
+
+cart-drawer .cart__login-paragraph {
+  font-size: 1.3rem;
 }

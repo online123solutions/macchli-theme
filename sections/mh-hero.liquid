@@ -126,7 +126,7 @@
     </div>
   {%- endif -%}
 
-  {%- if slide_count > 1 -%}
+  {%- if slide_count > 1 and section.settings.show_dots -%}
     <div class="mh-hero__dots{% if section.settings.layout == 'collage' %} mh-hero__dots--mobile{% endif %}">
       {%- for block in section.blocks -%}
         <button
@@ -400,6 +400,13 @@
       "type": "checkbox",
       "id": "autoplay",
       "label": "Auto-rotate slides",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show slide dots",
+      "info": "In collage layout, dots only appear on mobile, where the images become a swipeable slideshow",
       "default": false
     },
     {

@@ -28,9 +28,7 @@
         "mh_bar": true,
         "nav_1_label": "Swim",
         "nav_2_label": "Resort",
-        "nav_3_label": "Escape",
-        "menu_text": "Ham",
-        "cart_text": "Cart"
+        "nav_3_label": "Escape"
       }
     }
   },

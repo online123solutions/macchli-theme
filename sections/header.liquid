@@ -145,14 +145,14 @@
       --mh-hero-offset: calc(var(--header-height, 8rem) + 2rem);
     }
 
-    /* Transparent until scrolled, or until a menu/search panel is open */
-    .section-header:not(.scrolled-past-header) .mh-transparent:not(:has(details[open])) {
+    /* Transparent until scrolled or a search panel opens; stays transparent while the menu drawer is open */
+    .section-header:not(.scrolled-past-header) .mh-transparent:not(:has(.header__search details[open])) {
       background: transparent;
       --color-foreground: {{ ttext.red }},{{ ttext.green }},{{ ttext.blue }};
       border-bottom-color: transparent;
     }
 
-    .section-header:not(.scrolled-past-header) .mh-transparent:not(:has(details[open])) .header__menu-item {
+    .section-header:not(.scrolled-past-header) .mh-transparent:not(:has(.header__search details[open])) .header__menu-item {
       color: rgb(var(--color-foreground));
     }
 
@@ -589,8 +589,8 @@
       "label": "Use Machhli bar (hamburger, 3 links, cart; no logo)",
       "info": "Turn off to use the standard header with logo and the menu below."
     },
-    { "type": "text", "id": "menu_text", "label": "Menu button text", "default": "Ham", "info": "Leave empty to show the hamburger icon instead" },
-    { "type": "text", "id": "cart_text", "label": "Cart button text", "default": "Cart", "info": "Leave empty to show the cart icon instead" },
+    { "type": "text", "id": "menu_text", "label": "Menu button text", "info": "Leave empty to show the hamburger icon" },
+    { "type": "text", "id": "cart_text", "label": "Cart button text", "info": "Leave empty to show the cart icon" },
     { "type": "text", "id": "nav_1_label", "label": "Link 1 label", "default": "Swim" },
     { "type": "url", "id": "nav_1_url", "label": "Link 1", "info": "Defaults to /collections/swim" },
     { "type": "text", "id": "nav_2_label", "label": "Link 2 label", "default": "Resort" },
