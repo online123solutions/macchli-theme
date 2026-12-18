@@ -128,7 +128,7 @@
     position: absolute;
     inset: auto 0 0 0;
     padding: 2.4rem;
-    background: linear-gradient(to top, rgba(var(--mh-cocoa), 0.45), transparent);
+    background: linear-gradient(to top, rgba(var(--mh-cocoa), 0.7), rgba(var(--mh-cocoa), 0.25) 60%, transparent);
   }
 
   .mh-split__label .mh-split__title {
@@ -137,10 +137,21 @@
     overflow-wrap: normal;
   }
 
-  .mh-split__cta {
+  /* Two classes so it beats the shared .mh-eyebrow colour (dark text) */
+  .mh-split__label .mh-split__cta {
     display: inline-block;
-    margin: 1rem 0 0;
-    color: rgb(var(--mh-sand));
+    margin: 1.2rem 0 0;
+    padding-bottom: 0.4rem;
+    border-bottom: 0.1rem solid rgba(255, 255, 255, 0.7);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0.1rem 0.6rem rgba(0, 0, 0, 0.45);
+    transition: border-color 0.3s ease;
+  }
+
+  .mh-split__feature:hover .mh-split__cta {
+    border-bottom-color: #fff;
   }
 
   .mh-carousel {
