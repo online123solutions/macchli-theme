@@ -184,7 +184,33 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 }
 
 .footer-block__brand-info .mh-logo {
-  margin-bottom: 2rem;
+  margin-bottom: 2.4rem;
+}
+
+/* Breathing room in the brand column: tagline and story spaced apart, story kept to a readable width */
+.footer-block__brand-info .footer-block__heading {
+  margin: 0 0 1.6rem;
+}
+
+.footer-block__brand-info .rte {
+  max-width: 38rem;
+  line-height: 1.7;
+}
+
+/* Desktop: brand column wider, then the menus, with a real gap between them (Dawn's gap is 8px) */
+@media screen and (min-width: 750px) {
+  .footer__blocks-wrapper.grid:has(.footer-block__brand-info) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: minmax(0, 1.6fr);
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: clamp(4rem, 6vw, 10rem);
+  }
+
+  .footer__blocks-wrapper.grid:has(.footer-block__brand-info) > .grid__item {
+    width: auto;
+    max-width: none;
+  }
 }
 
 /* ---------- Placeholders (visible only until real content is added) ---------- */
