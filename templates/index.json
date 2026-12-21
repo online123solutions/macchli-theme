@@ -149,15 +149,27 @@
             "title": "Mango bottom",
             "art": "mh-mix-bottom-yellow.jpg"
           }
-        }
+        },
+        "t4": { "type": "top", "settings": { "title": "Hibiscus top", "art": "mh-mix-top-floral.jpg" } },
+        "t5": { "type": "top", "settings": { "title": "Onyx top", "art": "mh-mix-top-black.jpg" } },
+        "t6": { "type": "top", "settings": { "title": "Palm top", "art": "mh-mix-top-olive.jpg" } },
+        "b4": { "type": "bottom", "settings": { "title": "Hibiscus bottom", "art": "mh-mix-bottom-floral.jpg" } },
+        "b5": { "type": "bottom", "settings": { "title": "Onyx bottom", "art": "mh-mix-bottom-black.jpg" } },
+        "b6": { "type": "bottom", "settings": { "title": "Palm bottom", "art": "mh-mix-bottom-olive.jpg" } }
       },
       "block_order": [
         "t1",
         "t2",
         "t3",
+        "t4",
+        "t5",
+        "t6",
         "b1",
         "b2",
-        "b3"
+        "b3",
+        "b4",
+        "b5",
+        "b6"
       ],
       "settings": {
         "color_scheme": "scheme-4",
