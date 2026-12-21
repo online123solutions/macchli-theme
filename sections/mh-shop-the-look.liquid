@@ -59,10 +59,7 @@
           -%}
           <div class="mh-mix__row mh-mix__row--{% if row == 1 %}top{% else %}bottom{% endif %}" data-row>
             <p class="mh-mix__row-label">{{ row_label | escape }}</p>
-            <button type="button" class="mh-mix__arrow mh-mix__arrow--prev" data-dir="-1" aria-label="Previous {{ row_label | escape }}">
-              <span aria-hidden="true">←</span>
-            </button>
-            <ul class="mh-mix__track list-unstyled" role="list" tabindex="0" aria-label="{{ row_label | escape }}">
+            <ul class="mh-mix__track list-unstyled" role="list" aria-label="{{ row_label | escape }}">
               {%- for block in pieces -%}
                 {%- liquid
                   assign p = block.settings.product
@@ -72,7 +69,7 @@
                   endif
                 -%}
                 <li class="mh-mix__item" data-name="{{ name | escape }}" {{ block.shopify_attributes }}>
-                  <div class="mh-mix__art">
+                  <button type="button" class="mh-mix__art" aria-label="{{ name | escape }}" aria-pressed="false">
                     {%- if p.featured_media -%}
                       {{
                         p.featured_media
@@ -82,7 +79,7 @@
                     {%- elsif block.settings.art != blank -%}
                       <img src="{{ block.settings.art | asset_url }}" alt="{{ name | escape }}" width="300" height="260" loading="lazy">
                     {%- endif -%}
-                  </div>
+                  </button>
                   <div class="mh-mix__caption">
                     {%- if p != blank -%}
                       <a href="{{ p.url }}" class="mh-mix__name link" tabindex="-1">{{ name | escape }}</a>
@@ -109,9 +106,6 @@
                 </li>
               {%- endfor -%}
             </ul>
-            <button type="button" class="mh-mix__arrow mh-mix__arrow--next" data-dir="1" aria-label="Next {{ row_label | escape }}">
-              <span aria-hidden="true">→</span>
-            </button>
           </div>
         {%- endfor -%}
       </div>
@@ -133,57 +127,35 @@
         connectedCallback() {
           this.message = this.querySelector('.mh-mix__message');
           this.rows = [...this.querySelectorAll('[data-row]')].map((row) => {
-            const track = row.querySelector('.mh-mix__track');
-            const items = [...track.children];
-            const state = { track, items, active: null };
-            let frame;
-            track.addEventListener('scroll', () => {
-              cancelAnimationFrame(frame);
-              frame = requestAnimationFrame(() => this.update(state));
-            }, { passive: true });
-            row.querySelectorAll('.mh-mix__arrow').forEach((b) =>
-              b.addEventListener('click', () => this.go(state, items.indexOf(state.active) + Number(b.dataset.dir)))
-            );
-            // Clicking a side piece brings it to the centre
-            items.forEach((item, i) => item.addEventListener('click', () => item !== state.active && this.go(state, i)));
-            // Start on the middle piece so there are pieces on both sides
-            const mid = items[Math.floor(items.length / 2)];
-            if (mid) track.scrollLeft = mid.offsetLeft - (track.clientWidth - mid.offsetWidth) / 2;
-            this.update(state);
+            const items = [...row.querySelectorAll('.mh-mix__item')];
+            const state = { items, active: null };
+            const hover = matchMedia('(hover: hover)');
+            items.forEach((item, i) => {
+              const art = item.querySelector('.mh-mix__art');
+              // Hover opens a panel on desktop and it stays open; tap or keyboard focus opens it anywhere
+              item.addEventListener('mouseenter', () => hover.matches && this.go(state, i));
+              art.addEventListener('click', () => this.go(state, i));
+              art.addEventListener('focus', () => this.go(state, i));
+            });
+            this.go(state, Math.floor(items.length / 2));
             return state;
           });
           this.querySelector('.mh-mix__shuffle').addEventListener('click', () => this.shuffle());
           this.querySelector('.mh-mix__add').addEventListener('click', () => this.addSet());
         }
 
-        // The piece nearest the centre of the track is the active one
-        update(state) {
-          const mid = state.track.scrollLeft + state.track.clientWidth / 2;
-          let best = state.items[0];
-          for (const item of state.items) {
-            if (Math.abs(item.offsetLeft + item.offsetWidth / 2 - mid) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - mid)) best = item;
-          }
-          if (!best || best === state.active) return;
-          const idx = state.items.indexOf(best);
-          state.items.forEach((item, i) => {
-            const on = item === best;
-            item.classList.toggle('is-active', on);
-            item.classList.toggle('is-prev', i < idx);
-            item.classList.toggle('is-next', i > idx);
-            item.querySelectorAll('a, select').forEach((el) => (el.tabIndex = on ? 0 : -1));
-          });
-          state.active = best;
-        }
-
         go(state, index) {
           const n = state.items.length;
           if (!n) return;
-          const item = state.items[((index % n) + n) % n];
-          const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          state.track.scrollTo({
-            left: item.offsetLeft - (state.track.clientWidth - item.offsetWidth) / 2,
-            behavior: reduce ? 'auto' : 'smooth',
+          const active = state.items[((index % n) + n) % n];
+          if (active === state.active) return;
+          state.items.forEach((item) => {
+            const on = item === active;
+            item.classList.toggle('is-active', on);
+            item.querySelector('.mh-mix__art').setAttribute('aria-pressed', on);
+            item.querySelectorAll('a, select').forEach((el) => (el.tabIndex = on ? 0 : -1));
           });
+          state.active = active;
         }
 
         shuffle() {
@@ -294,32 +266,24 @@
     margin-top: 1rem;
   }
 
-  /* Stage: the centred top and bottom meet in the middle as one outfit card;
-     side pieces angle away like a coverflow */
+  /* Accordion rows (inspired by React Bits' Accordion Gallery): the open panel widens and goes
+     full colour with its caption; the others shrink to greyscale strips */
   .mh-mix__stage {
-    --mh-piece: clamp(17rem, 46vw, 28rem);
+    display: grid;
+    gap: 1.6rem;
     margin-top: 2.4rem;
-    padding: 2rem 0;
-    border-radius: 2.4rem;
-    background:
-      radial-gradient(40% 55% at 50% 50%, rgba(var(--mh-sun), 0.3), transparent 70%),
-      rgba(var(--color-foreground), 0.05);
-    overflow: hidden;
   }
 
-  .mh-mix__row {
-    position: relative;
+  .mh-mix__row--top {
+    --mh-row-h: clamp(22rem, 40vw, 34rem);
   }
 
-  .mh-mix__row + .mh-mix__row {
-    margin-top: 0.4rem;
+  .mh-mix__row--bottom {
+    --mh-row-h: clamp(16rem, 28vw, 24rem);
   }
 
   .mh-mix__row-label {
-    position: absolute;
-    left: 2rem;
-    z-index: 2;
-    margin: 0;
+    margin: 0 0 0.8rem;
     font-size: 1.1rem;
     font-weight: 700;
     letter-spacing: 0.2em;
@@ -327,97 +291,44 @@
     color: rgba(var(--color-foreground), 0.6);
   }
 
-  .mh-mix__row--top .mh-mix__row-label {
-    top: 0;
-  }
-
-  .mh-mix__row--bottom .mh-mix__row-label {
-    bottom: 0;
-  }
-
-  /* Two classes so the side padding beats Dawn's .list-unstyled { padding: 0 } */
   .mh-mix__row .mh-mix__track {
     display: flex;
+    gap: 0.8rem;
+    height: var(--mh-row-h);
     margin: 0;
-    padding: 0 calc(50% - var(--mh-piece) / 2);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-
-  .mh-mix__track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mh-mix__track:focus-visible {
-    outline: 0.2rem solid rgb(var(--color-foreground));
-    outline-offset: -0.4rem;
+    padding: 0;
   }
 
   .mh-mix__item {
-    flex: 0 0 var(--mh-piece);
-    scroll-snap-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    cursor: pointer;
-  }
-
-  /* Caption above the top and below the bottom, so the two photos touch */
-  .mh-mix__row--top .mh-mix__item {
-    flex-direction: column-reverse;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    transition: flex-grow 0.7s cubic-bezier(0.25, 1, 0.3, 1);
   }
 
   .mh-mix__item.is-active {
-    cursor: default;
+    flex-grow: 5;
   }
 
   .mh-mix__art {
+    display: block;
     width: 100%;
-    aspect-ratio: 8 / 7;
-    overflow: hidden;
-    border-radius: 1.6rem;
+    height: 100%;
+    padding: 0;
+    border: 0;
     background: rgba(var(--color-foreground), 0.08);
-    transform: perspective(80rem) rotateY(var(--mh-ry, 0deg)) scale(var(--mh-s, 0.78));
-    opacity: 0.45;
-    filter: grayscale(0.6);
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease, filter 0.5s ease,
-      border-radius 0.5s ease, box-shadow 0.5s ease;
-  }
-
-  .mh-mix__row--bottom .mh-mix__art {
-    aspect-ratio: 3 / 2;
-  }
-
-  .mh-mix__item.is-prev .mh-mix__art {
-    --mh-ry: 35deg;
-    transform-origin: right center;
-  }
-
-  .mh-mix__item.is-next .mh-mix__art {
-    --mh-ry: -35deg;
-    transform-origin: left center;
-  }
-
-  .mh-mix__item:hover:not(.is-active) .mh-mix__art {
-    opacity: 0.75;
+    cursor: pointer;
   }
 
   .mh-mix__item.is-active .mh-mix__art {
-    --mh-s: 1;
-    opacity: 1;
-    filter: none;
-    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.35);
+    cursor: default;
   }
 
-  .mh-mix__row--top .is-active .mh-mix__art {
-    border-radius: 1.6rem 1.6rem 0.4rem 0.4rem;
-  }
-
-  .mh-mix__row--bottom .is-active .mh-mix__art {
-    border-radius: 0.4rem 0.4rem 1.6rem 1.6rem;
+  .mh-mix__art:focus-visible {
+    outline: 0.2rem solid rgb(var(--mh-lime));
+    outline-offset: -0.3rem;
   }
 
   .mh-mix__art img {
@@ -425,23 +336,53 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: grayscale(1) brightness(0.7);
+    scale: 1.15;
+    transition: filter 0.7s ease, scale 0.9s cubic-bezier(0.25, 1, 0.3, 1);
+  }
+
+  .mh-mix__item:hover .mh-mix__art img {
+    filter: grayscale(0.5) brightness(0.85);
+  }
+
+  .mh-mix__item.is-active .mh-mix__art img {
+    filter: none;
+    scale: 1;
   }
 
   .mh-mix__caption {
+    position: absolute;
+    inset: auto 0 0 0;
     display: grid;
-    justify-items: center;
+    justify-items: start;
     gap: 0.4rem;
-    text-align: center;
+    padding: 4rem 1.6rem 1.4rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    text-align: left;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    translate: 0 1rem;
+    pointer-events: none;
+    transition: opacity 0.3s ease, translate 0.4s ease;
   }
 
   .mh-mix__item.is-active .mh-mix__caption {
     opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+    transition-delay: 0.25s;
   }
 
-  .mh-mix__item:not(.is-active) .mh-mix__caption {
-    pointer-events: none;
+  .mh-mix__caption .mh-mix__name {
+    padding-left: 1rem;
+    border-left: 0.3rem solid rgb(var(--mh-lime));
+    white-space: nowrap;
+    color: #fff;
+  }
+
+  .mh-mix__caption .mh-mix__soon,
+  .mh-mix__caption .price {
+    padding-left: 1.3rem;
+    color: rgba(255, 255, 255, 0.8);
   }
 
   .mh-mix__name {
@@ -475,37 +416,6 @@
     font-size: 1.3rem;
   }
 
-  .mh-mix__arrow {
-    position: absolute;
-    top: 50%;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 4.4rem;
-    height: 4.4rem;
-    border: 0;
-    border-radius: 50%;
-    background: rgb(var(--color-background));
-    color: rgb(var(--color-foreground));
-    font-size: 1.8rem;
-    cursor: pointer;
-    box-shadow: 0 0.4rem 1.2rem rgba(var(--mh-cocoa), 0.12);
-    translate: 0 -50%;
-    transition: scale 0.2s ease;
-  }
-
-  .mh-mix__arrow:hover {
-    scale: 1.08;
-  }
-
-  .mh-mix__arrow--prev {
-    left: 1.2rem;
-  }
-
-  .mh-mix__arrow--next {
-    right: 1.2rem;
-  }
-
   .mh-mix__actions {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -520,7 +430,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mh-mix__art,
+    .mh-mix__item,
+    .mh-mix__art img,
     .mh-mix__caption {
       transition: none;
     }
