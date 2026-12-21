@@ -1,6 +1,25 @@
 /* Machhli brand layer on top of Dawn's base.css.
    Colours only via scheme variables (--color-*) or brand palette variables (--mh-*), never hex. */
 
+/* Two text sizes for the whole site: small for all body text, labels and buttons; large for every heading.
+   Only the logo artwork is sized separately. */
+:root {
+  --mh-text-sm: 1.4rem;
+  --mh-text-lg: clamp(3rem, 5vw, 5.6rem);
+}
+
+body {
+  font-size: var(--mh-text-sm);
+}
+
+h1, h2, .h0, .h1, .h2 {
+  font-size: var(--mh-text-lg);
+}
+
+h3, h4, h5, h6, .h3, .h4, .h5, .h6 {
+  font-size: var(--mh-text-sm);
+}
+
 h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   letter-spacing: var(--mh-heading-tracking);
   line-height: 1;
@@ -9,7 +28,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .mh-display {
   font-family: var(--font-heading-family);
   font-weight: var(--font-heading-weight);
-  font-size: clamp(4.4rem, 15vw, 16rem);
+  font-size: var(--mh-text-lg);
   line-height: 0.88;
   text-transform: uppercase;
   margin: 0;
@@ -20,7 +39,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .mh-heading {
   font-family: var(--font-heading-family);
   font-weight: var(--font-heading-weight);
-  font-size: clamp(3.2rem, 8vw, 6.4rem);
+  font-size: var(--mh-text-lg);
   line-height: 0.95;
   margin: 0;
   color: rgb(var(--color-foreground));
@@ -29,7 +48,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .mh-eyebrow {
   font-family: var(--font-body-family);
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: var(--mh-text-sm);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin: 0 0 1.2rem;
@@ -39,7 +58,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .mh-tagline {
   font-family: var(--font-body-family);
   font-weight: 500;
-  font-size: 1.4rem;
+  font-size: var(--mh-text-sm);
   letter-spacing: 0.04em;
   margin: 0;
 }
@@ -53,7 +72,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
-  font-size: 1.3rem;
+  font-size: var(--mh-text-sm);
 }
 
 /* ---------- Logo ---------- */
@@ -111,7 +130,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-weight: 500;
-  font-size: 1.3rem;
+  font-size: var(--mh-text-sm);
 }
 
 .header__inline-menu .list-menu--inline > li + li::before {
@@ -156,7 +175,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 
   .header.mh-nav-mobile .header__menu-item {
     padding: 0.6rem 0.8rem 0.2rem;
-    font-size: 1.1rem;
+    font-size: var(--mh-text-sm);
   }
 
   .header.mh-nav-mobile .header__submenu {
@@ -172,7 +191,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .mh-drawer-secondary a {
   display: block;
   padding: 0.6rem 0;
-  font-size: 1.4rem;
+  font-size: var(--mh-text-sm);
   color: rgba(var(--color-foreground), 0.8);
 }
 
@@ -258,7 +277,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   border-radius: 2rem;
   background: rgb(var(--mh-lime));
   color: rgb(var(--mh-cocoa));
-  font-size: 1.1rem;
+  font-size: var(--mh-text-sm);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -271,7 +290,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .mh-polaroid__stars {
   color: rgb(var(--mh-sun));
   letter-spacing: 0.15em;
-  font-size: 1.3rem;
+  font-size: var(--mh-text-sm);
 }
 
 .mh-polaroid__star--off {
@@ -284,7 +303,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   border: 0;
   font-family: var(--font-heading-family);
   font-weight: var(--font-heading-weight);
-  font-size: 1.9rem;
+  font-size: var(--mh-text-sm);
   line-height: 1.2;
   font-style: normal;
   color: rgb(var(--mh-cocoa));
@@ -293,13 +312,13 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .mh-polaroid__who {
   margin: 0;
   font-weight: 500;
-  font-size: 1.3rem;
+  font-size: var(--mh-text-sm);
 }
 
 .mh-polaroid__product {
   display: inline-block;
   margin-top: 0.4rem;
-  font-size: 1.2rem;
+  font-size: var(--mh-text-sm);
   color: rgb(var(--mh-red));
 }
 
@@ -334,7 +353,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .product-count__text {
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 1.2rem;
+  font-size: var(--mh-text-sm);
 }
 
 /* ---------- Product page ---------- */
@@ -354,7 +373,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   background: rgb(var(--color-background));
   color: rgb(var(--color-foreground));
   text-decoration: none;
-  font-size: 1.3rem;
+  font-size: var(--mh-text-sm);
   margin: 0.4rem 0 1.2rem;
 }
 
@@ -375,7 +394,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   border: 0;
   padding: 0;
   font: inherit;
-  font-size: 1.4rem;
+  font-size: var(--mh-text-sm);
   text-decoration: underline;
   text-underline-offset: 0.3rem;
   color: rgb(var(--color-foreground));
@@ -456,7 +475,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 .mh-drawer__body table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 1.4rem;
+  font-size: var(--mh-text-sm);
 }
 
 .mh-drawer__body th,
@@ -499,7 +518,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
     text-overflow: ellipsis;
     white-space: nowrap;
     font-weight: 500;
-    font-size: 1.4rem;
+    font-size: var(--mh-text-sm);
   }
 
   .mh-sticky-atc__button {
@@ -601,7 +620,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
   display: block;
   padding: 1.2rem 0.4rem;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: var(--mh-text-sm);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
@@ -610,7 +629,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 
 @media screen and (min-width: 750px) {
   .mh-bar__link {
-    font-size: 1.3rem;
+    font-size: var(--mh-text-sm);
     letter-spacing: 0.2em;
   }
 }
@@ -635,7 +654,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 
 .mh-bar__text {
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: var(--mh-text-sm);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgb(var(--color-foreground));
@@ -643,7 +662,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .mh-display {
 
 @media screen and (min-width: 750px) {
   .mh-bar__text {
-    font-size: 1.6rem;
+    font-size: var(--mh-text-sm);
     letter-spacing: 0.22em;
   }
 }
@@ -730,7 +749,7 @@ details[open] > summary .mh-bar__text--close {
 /* Drawer type matches the bar: uppercase, tracked, bold */
 .mh-bar .menu-drawer__menu-item,
 .mh-bar .menu-drawer__close-button {
-  font-size: 1.4rem;
+  font-size: var(--mh-text-sm);
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -743,7 +762,7 @@ details[open] > summary .mh-bar__text--close {
 }
 
 .mh-bar .mh-drawer-secondary a {
-  font-size: 1.2rem;
+  font-size: var(--mh-text-sm);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -768,7 +787,7 @@ details[open] > summary .mh-bar__text--close {
   background: transparent;
   color: rgb(var(--color-foreground));
   font-family: var(--font-body-family);
-  font-size: 1.4rem;
+  font-size: var(--mh-text-sm);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   -webkit-appearance: none;
@@ -826,20 +845,20 @@ cart-drawer :is(.drawer__heading, .cart__empty-text, .cart__login-title, .totals
 }
 
 cart-drawer :is(.drawer__heading, .cart__empty-text, .totals__total) {
-  font-size: 1.6rem;
+  font-size: var(--mh-text-sm);
 }
 
 cart-drawer .cart__login-title {
-  font-size: 1.4rem;
+  font-size: var(--mh-text-sm);
 }
 
 cart-drawer .cart-item__name {
-  font-size: 1.3rem;
+  font-size: var(--mh-text-sm);
   letter-spacing: 0.08em;
 }
 
 cart-drawer .cart__login-paragraph {
-  font-size: 1.3rem;
+  font-size: var(--mh-text-sm);
 }
 
 /* ---------- Announcement bar: same type as the nav, not Dawn's heading font ---------- */
@@ -847,14 +866,14 @@ cart-drawer .cart__login-paragraph {
   font-family: var(--font-body-family);
   font-style: var(--font-body-style);
   font-weight: 500;
-  font-size: 1.2rem;
+  font-size: var(--mh-text-sm);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 @media screen and (min-width: 750px) {
   .announcement-bar__message {
-    font-size: 1.4rem;
+    font-size: var(--mh-text-sm);
   }
 }
 
