@@ -161,7 +161,8 @@
       ],
       "settings": {
         "color_scheme": "scheme-4",
-        "default_image": "mh-photo-look-fruit-stand.jpg"
+        "default_image": "mh-photo-look-fruit-stand.jpg",
+        "show_image": false
       }
     },
     "escape": {
