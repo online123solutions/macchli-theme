@@ -241,6 +241,11 @@
 {% endjavascript %}
 
 {% stylesheet %}
+  /* Custom elements are inline by default, which stops the scheme background painting */
+  mh-mix {
+    display: block;
+  }
+
   .mh-mix__grid {
     display: grid;
     gap: 3rem;
