@@ -16,7 +16,7 @@
 -%}
 
 <mh-hero
-  class="mh-hero mh-hero--{{ section.settings.layout }}{% if slide_count > 1 %} mh-hero--multi{% endif %}{% if section.settings.motion %} mh-hero--motion{% endif %}"
+  class="mh-hero mh-hero--{{ section.settings.layout }}{% if slide_count > 1 %} mh-hero--multi{% endif %}{% if section.settings.motion %} mh-hero--motion{% endif %}{% if settings.mh_loader and section.index == 1 %} mh-hero--after-loader{% endif %}"
   style="--mh-hero-height: {{ hero_height }}; --mh-hero-cols: {{ slide_count | at_least: 1 }};"
   data-autoplay="{% if section.settings.autoplay and section.settings.layout == 'slideshow' %}{{ section.settings.autoplay_speed | times: 1000 }}{% endif %}"
 >
@@ -446,9 +446,14 @@
     }
 
     .mh-hero--motion .mh-hero__brand .mh-logo {
-      animation: mh-hero-rise 1.1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation: mh-hero-logo-in 1.6s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
       translate: calc(var(--mx, 0) * 1.2rem) calc(var(--my, 0) * 0.8rem);
       transition: translate 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    /* Wait for the logo intro screen (snippets/mh-loader) to lift before the hero logo arrives */
+    html:not(.mh-no-loader):not(.shopify-design-mode) .mh-hero--after-loader .mh-hero__brand .mh-logo {
+      animation-delay: 1.75s;
     }
 
     .mh-hero--motion .mh-hero__brand-tagline {
@@ -459,6 +464,17 @@
   @keyframes mh-hero-zoom {
     from {
       scale: 1.15;
+    }
+  }
+
+  @keyframes mh-hero-logo-in {
+    from {
+      opacity: 0;
+      transform: translateY(18%) scale(0.92);
+      filter: blur(1.6rem);
+    }
+    60% {
+      filter: blur(0);
     }
   }
 
