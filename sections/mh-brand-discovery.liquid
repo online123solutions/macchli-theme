@@ -124,20 +124,19 @@
     color: rgba(var(--color-foreground), 0.85);
   }
 
+  /* Body font, like the nav bar; one size and weight throughout */
   .mh-discovery__statement {
-    font-family: var(--font-heading-family);
-    font-weight: var(--font-heading-weight);
-    font-size: clamp(2.8rem, 6vw, 5.2rem);
-    line-height: 1.02;
-    letter-spacing: var(--mh-heading-tracking);
+    font-family: var(--font-body-family);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
     margin: 0;
     color: rgb(var(--color-foreground));
   }
 
   .mh-discovery__statement em {
-    font-family: var(--font-body-family);
-    font-weight: 300;
-    font-style: italic;
+    font: inherit;
   }
 
   .mh-discovery__link {
@@ -224,8 +223,7 @@
       "type": "inline_richtext",
       "id": "story_heading",
       "label": "Statement",
-      "info": "Use italic for a lighter accent word.",
-      "default": "Swimwear that feels as good as it <em>looks</em>, made for every body."
+      "default": "Swimwear that feels as good as it looks, made for every body."
     },
     {
       "type": "richtext",
