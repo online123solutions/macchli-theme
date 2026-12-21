@@ -11,7 +11,7 @@
       {%- if section.settings.eyebrow != blank -%}
         <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
-      <h2 class="mh-heading">{{ section.settings.handle | escape }}{%- if section.settings.heading_hi != blank %} <span class="mh-hi" lang="hi">{{ section.settings.heading_hi | escape }}</span>{%- endif -%}</h2>
+      <h2 class="mh-heading">{{ section.settings.handle | escape }}</h2>
     </div>
     {%- if section.settings.button_label != blank and follow_url != blank -%}
       <a href="{{ follow_url }}" class="button" target="_blank" rel="noopener">
@@ -175,7 +175,6 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Follow the summer" },
     { "type": "text", "id": "handle", "label": "Handle", "default": "@machhli" },
-    { "type": "text", "id": "heading_hi", "label": "Hindi keyword", "info": "Small Hindi word shown beside the heading", "default": "मछली" },
     { "type": "url", "id": "follow_link", "label": "Follow link", "info": "Defaults to the Instagram link in Theme settings > Social media" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Follow us" },
     { "type": "range", "id": "seconds_per_photo", "label": "Reel speed (seconds per photo)", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 5 },

@@ -12,7 +12,7 @@
       {%- if section.settings.eyebrow != blank -%}
         <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
-      <h2 class="mh-heading">{{ section.settings.heading }}{%- if section.settings.heading_hi != blank %} <span class="mh-hi" lang="hi">{{ section.settings.heading_hi | escape }}</span>{%- endif -%}</h2>
+      <h2 class="mh-heading">{{ section.settings.heading }}</h2>
   </div>
 
     <ul class="mh-coverage__tiles list-unstyled" role="list" style="--mh-tiles: {{ section.blocks.size | at_least: 1 }};">
@@ -156,7 +156,6 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find your fit /" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Shop by coverage" },
-    { "type": "text", "id": "heading_hi", "label": "Hindi keyword", "info": "Small Hindi word shown beside the heading", "default": "अपना फ़िट" },
     { "type": "collection", "id": "collection", "label": "Collection to filter", "info": "Usually Swim. Needs the Coverage filter enabled in Search & Discovery." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },

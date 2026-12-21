@@ -890,18 +890,3 @@ cart-drawer .cart__login-paragraph {
   letter-spacing: 0;
 }
 
-/* Hindi keyword beside an English heading: small, raised, never replaces the English */
-.mh-hi {
-  display: inline-block;
-  vertical-align: top;
-  margin-left: 0.4em;
-  font-family: var(--font-body-family);
-  font-size: var(--mh-text-sm);
-  font-style: normal;
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: 0;
-  text-transform: none;
-  opacity: 0.75;
-  white-space: nowrap;
-}

@@ -40,7 +40,7 @@
         {%- if section.settings.eyebrow != blank -%}
           <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
-        <h2 class="mh-heading">{{ section.settings.heading }}{%- if section.settings.heading_hi != blank %} <span class="mh-hi" lang="hi">{{ section.settings.heading_hi | escape }}</span>{%- endif -%}</h2>
+        <h2 class="mh-heading">{{ section.settings.heading }}</h2>
         {%- if section.settings.text != blank -%}
           <div class="rte mh-mix__text">{{ section.settings.text }}</div>
         {%- endif -%}
@@ -482,7 +482,6 @@
     { "type": "checkbox", "id": "image_right", "label": "Image on the right (desktop)", "default": false },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Build your set" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Mix & match" },
-    { "type": "text", "id": "heading_hi", "label": "Hindi keyword", "info": "Small Hindi word shown beside the heading", "default": "जोड़ी" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Swipe the tops and the bottoms to find your pair, then take the set to the beach.</p>" },
     { "type": "text", "id": "tops_label", "label": "Top row label", "default": "Tops" },
     { "type": "text", "id": "bottoms_label", "label": "Bottom row label", "default": "Bottoms" },

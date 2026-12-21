@@ -40,7 +40,7 @@
             {%- endif -%}
           </div>
           <div class="mh-split__label">
-            <p class="mh-display mh-split__title">{{ block.settings.title | escape }}{%- if block.settings.title_hi != blank %} <span class="mh-hi" lang="hi">{{ block.settings.title_hi | escape }}</span>{%- endif -%}</p>
+            <p class="mh-display mh-split__title">{{ block.settings.title | escape }}</p>
             {%- if block.settings.link_label != blank -%}
               <span class="mh-eyebrow mh-split__cta">{{ block.settings.link_label | escape }} →</span>
             {%- endif -%}
@@ -211,7 +211,6 @@
       "name": "Column",
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Bikini" },
-        { "type": "text", "id": "title_hi", "label": "Hindi keyword", "info": "Small Hindi word shown beside the title" },
         { "type": "collection", "id": "collection", "label": "Collection", "info": "Products for the carousel, e.g. Bikinis" },
         { "type": "url", "id": "link", "label": "Link override", "info": "Optional. Defaults to the collection. e.g. /collections/swim?filter.p.product_type=Bikini" },
         { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop now" },

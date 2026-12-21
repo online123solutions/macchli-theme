@@ -79,7 +79,6 @@
           "type": "column",
           "settings": {
             "title": "Bikini",
-            "title_hi": "बिकिनी",
             "collection": "bikini",
             "link_label": "Shop bikinis",
             "color_scheme": "scheme-7",
@@ -90,7 +89,6 @@
           "type": "column",
           "settings": {
             "title": "Monokini",
-            "title_hi": "मोनोकिनी",
             "collection": "monokini",
             "link_label": "Shop monokinis",
             "color_scheme": "scheme-7",
