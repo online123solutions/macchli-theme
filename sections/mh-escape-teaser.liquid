@@ -1,20 +1,30 @@
 {%- comment -%}
-  Escape teaser: 3 featured reviews/UGC as polaroid cards + button to the Escape page.
+  Escape teaser: up to 5 featured reviews/UGC as a card-swap deck of polaroids + button to the Escape page.
   Source: reviews picked in the editor, else the newest "review" metaobjects, else SAMPLE cards.
 {%- endcomment -%}
 <div
   class="mh-escape-teaser color-{{ section.settings.color_scheme }} gradient mh-section-pad"
   style="--mh-pad-top: {{ section.settings.padding_top }}px; --mh-pad-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  <div class="page-width">
-    <div class="mh-escape-teaser__header">
-      {%- render 'mh-icon', name: section.settings.icon, class: 'mh-escape-teaser__icon' -%}
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {%- endif -%}
-      <h2 class="mh-heading">{{ section.settings.heading }}</h2>
-      {%- if section.settings.text != blank -%}
-        <div class="rte mh-escape-teaser__text">{{ section.settings.text }}</div>
+  <div class="page-width mh-escape-teaser__layout">
+    <div class="mh-escape-teaser__intro">
+      <div class="mh-escape-teaser__header">
+        {%- render 'mh-icon', name: section.settings.icon, class: 'mh-escape-teaser__icon' -%}
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="mh-heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="rte mh-escape-teaser__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.button_label != blank -%}
+        <div class="mh-escape-teaser__actions">
+          <a href="{{ section.settings.button_link | default: '/pages/escape' }}" class="button">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        </div>
       {%- endif -%}
     </div>
 
@@ -23,34 +33,48 @@
       if reviews == blank
         assign reviews = metaobjects.review.values
       endif
+      assign count = reviews.size | at_most: 5
+      if count == 0
+        assign count = 3
+      endif
     -%}
-    <div class="mh-escape-teaser__cards">
+    <mh-swap
+      class="mh-swap"
+      style="--n: {{ count }};"
+      data-delay="{{ section.settings.swap_seconds | times: 1000 }}"
+    >
       {%- if reviews.size > 0 -%}
-        {%- for review in reviews limit: 3 -%}
-          {%- render 'mh-review-card', review: review, index: forloop.index, sizes: '(min-width: 750px) 30vw, 80vw' -%}
+        {%- for review in reviews limit: 5 -%}
+          <div class="mh-swap__card" style="--s: {{ forloop.index0 }}; z-index: {{ count | minus: forloop.index0 }};">
+            {%- render 'mh-review-card', review: review, index: forloop.index, sizes: '(min-width: 750px) 32rem, 70vw' -%}
+          </div>
         {%- endfor -%}
       {%- else -%}
         {%- for i in (1..3) -%}
-          {%- render 'mh-review-card', index: i, sizes: '(min-width: 750px) 30vw, 80vw' -%}
+          <div class="mh-swap__card" style="--s: {{ forloop.index0 }}; z-index: {{ count | minus: forloop.index0 }};">
+            {%- render 'mh-review-card', index: i, sizes: '(min-width: 750px) 32rem, 70vw' -%}
+          </div>
         {%- endfor -%}
       {%- endif -%}
-    </div>
-
-    {%- if section.settings.button_label != blank -%}
-      <div class="mh-escape-teaser__actions">
-        <a href="{{ section.settings.button_link | default: '/pages/escape' }}" class="button">
-          {{- section.settings.button_label | escape -}}
-        </a>
-      </div>
-    {%- endif -%}
+    </mh-swap>
   </div>
 </div>
 
 {% stylesheet %}
+  .mh-escape-teaser {
+    overflow: clip;
+  }
+
+  .mh-escape-teaser__layout {
+    display: grid;
+    gap: 4rem;
+    align-items: center;
+  }
+
   .mh-escape-teaser__header {
     text-align: center;
     max-width: 64rem;
-    margin: 0 auto 4rem;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -64,34 +88,117 @@
     margin-top: 1.2rem;
   }
 
-  .mh-escape-teaser__cards {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 78%;
-    gap: 2rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 1rem 0.4rem 2rem;
-  }
-
-  .mh-escape-teaser__cards > * {
-    scroll-snap-align: center;
-  }
-
-  @media screen and (min-width: 750px) {
-    .mh-escape-teaser__cards {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4rem;
-      overflow: visible;
-    }
-  }
-
   .mh-escape-teaser__actions {
     text-align: center;
     margin-top: 3rem;
   }
+
+  @media screen and (min-width: 990px) {
+    .mh-escape-teaser__layout {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .mh-escape-teaser__header {
+      text-align: left;
+      align-items: flex-start;
+      margin: 0;
+    }
+
+    .mh-escape-teaser__actions {
+      text-align: left;
+    }
+  }
+
+  /* Card swap: a skewed deck; the front card drops away and returns at the back */
+  mh-swap.mh-swap {
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    padding-top: calc((var(--n) - 1) * 3.2rem);
+    perspective: 90rem;
+    translate: calc((var(--n) - 1) * -1.4rem) 0;
+    cursor: pointer;
+  }
+
+  .mh-swap__card {
+    grid-area: 1 / 1;
+    width: min(30rem, 66vw);
+    transform: translate3d(calc(var(--s) * 2.8rem), calc(var(--s) * -3.2rem), calc(var(--s) * -6rem)) skewY(4deg);
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.3, 1), translate 0.7s cubic-bezier(0.6, 0, 0.4, 1),
+      filter 0.8s ease;
+    filter: brightness(calc(1 - var(--s) * 0.08));
+  }
+
+  .mh-swap__card.is-dropping {
+    translate: 0 140%;
+  }
+
+  .mh-swap .mh-polaroid,
+  .mh-swap .mh-polaroid:hover {
+    transform: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .mh-swap__card {
+      width: 32rem;
+      transform: translate3d(calc(var(--s) * 4rem), calc(var(--s) * -4.4rem), calc(var(--s) * -8rem)) skewY(6deg);
+    }
+
+    mh-swap.mh-swap {
+      padding-top: calc((var(--n) - 1) * 4.4rem);
+      translate: calc((var(--n) - 1) * -2rem) 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mh-swap__card {
+      transition: none;
+    }
+  }
 {% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('mh-swap')) {
+    customElements.define(
+      'mh-swap',
+      class MhSwap extends HTMLElement {
+        connectedCallback() {
+          this.cards = [...this.querySelectorAll('.mh-swap__card')];
+          if (this.cards.length < 2) return;
+          this.order = this.cards.map((_, i) => i);
+          // Click the deck (not a link) to deal the next card
+          this.addEventListener('click', (e) => !e.target.closest('a') && this.swap());
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          ['mouseenter', 'focusin'].forEach((t) => this.addEventListener(t, () => (this.paused = true)));
+          ['mouseleave', 'focusout'].forEach((t) => this.addEventListener(t, () => (this.paused = false)));
+          const delay = Number(this.dataset.delay) || 5000;
+          this.timer = setInterval(() => !this.paused && !document.hidden && this.swap(), delay);
+        }
+
+        disconnectedCallback() {
+          clearInterval(this.timer);
+        }
+
+        swap() {
+          if (this.busy) return;
+          this.busy = true;
+          const front = this.cards[this.order[0]];
+          const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          front.classList.add('is-dropping');
+          setTimeout(() => {
+            this.order.push(this.order.shift());
+            this.order.forEach((ci, s) => {
+              this.cards[ci].style.setProperty('--s', s);
+              this.cards[ci].style.zIndex = this.order.length - s;
+            });
+            front.classList.remove('is-dropping');
+            setTimeout(() => (this.busy = false), instant ? 0 : 800);
+          }, instant ? 0 : 650);
+        }
+      }
+    );
+  }
+{% endjavascript %}
 
 {% schema %}
 {
@@ -120,9 +227,10 @@
       "id": "reviews",
       "label": "Featured reviews",
       "metaobject_type": "review",
-      "limit": 3,
+      "limit": 5,
       "info": "Leave empty to show the latest reviews."
     },
+    { "type": "range", "id": "swap_seconds", "label": "Seconds between card swaps", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 5 },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "See all escapes" },
     { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to /pages/escape" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-5" },
