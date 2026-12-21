@@ -124,6 +124,13 @@
       },
       {
         "type": "checkbox",
+        "id": "mh_body_font_headings",
+        "default": true,
+        "label": "Headings use the body font",
+        "info": "Bold headings in the same simple font as the menu and body text. Turn off to use Clarendon or the heading font picked under Typography."
+      },
+      {
+        "type": "checkbox",
         "id": "mh_use_clarendon",
         "default": false,
         "label": "Use Clarendon Black for headings",
