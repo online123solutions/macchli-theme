@@ -6,7 +6,7 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
 <div
-  class="mh-split color-{{ section.settings.color_scheme }} gradient mh-section-pad"
+  class="mh-split color-{{ section.settings.color_scheme }} gradient{% if section.settings.full_width %} mh-split--full{% else %} mh-section-pad{% endif %}"
   style="--mh-pad-top: {{ section.settings.padding_top }}px; --mh-pad-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- if section.settings.heading != blank -%}
@@ -15,7 +15,7 @@
     </div>
   {%- endif -%}
 
-  <div class="mh-split__grid page-width">
+  <div class="mh-split__grid{% unless section.settings.full_width %} page-width{% endunless %}">
     {%- for block in section.blocks -%}
       {%- liquid
         assign col = block.settings.collection
@@ -92,6 +92,18 @@
     .mh-split__grid {
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
+    }
+  }
+
+  /* Full width: photos run edge to edge with no gaps or section padding */
+  .mh-split--full .mh-split__grid {
+    gap: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .mh-split--full .mh-split__media {
+      max-height: 90vh;
+      width: 100%;
     }
   }
 
@@ -188,6 +200,7 @@
     { "type": "inline_richtext", "id": "heading", "label": "Heading" },
     { "type": "range", "id": "products_to_show", "label": "Products per carousel", "min": 0, "max": 12, "step": 1, "default": 6, "info": "0 hides the carousels." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" },
+    { "type": "checkbox", "id": "full_width", "label": "Full width (photos edge to edge, no padding)", "default": false },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding_top", "label": "Top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }

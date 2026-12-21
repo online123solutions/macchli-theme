@@ -100,7 +100,8 @@
         "c2"
       ],
       "settings": {
-        "products_to_show": 6,
+        "products_to_show": 0,
+        "full_width": true,
         "color_scheme": "scheme-7"
       }
     },
