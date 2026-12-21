@@ -1,0 +1,383 @@
+{%- comment -%}
+  Machhli footer: a rounded card with copyright + "hit us up" on top, the newsletter, and a giant
+  wordmark with tilted link pills dropped onto it. Pills are blocks; they fall in when scrolled into view.
+{%- endcomment -%}
+{%- liquid
+  assign tilts = '-14,10,-22,6,18,-8,24,-4,12,-18,8,-12' | split: ','
+  assign lifts = '30,62,8,44,18,70,26,52,4,38,60,14' | split: ','
+  assign pill_count = section.blocks.size | at_least: 1
+-%}
+<footer class="mh-footer color-{{ section.settings.color_scheme }} gradient">
+  <div class="mh-footer__card color-{{ section.settings.card_scheme }} gradient">
+    <div class="mh-footer__top">
+      <div class="mh-footer__legal">
+        <p class="mh-footer__copy">
+          &copy;{{ 'now' | date: '%Y' }}
+          {{ section.settings.copyright | default: shop.name | escape }}
+        </p>
+        {%- if section.settings.show_policies -%}
+          <ul class="mh-footer__policies list-unstyled" role="list">
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.contact_label != blank -%}
+        <a class="mh-footer__contact" href="{{ section.settings.contact_link | default: '/pages/contact' }}">
+          {{- section.settings.contact_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.newsletter_enable -%}
+      <div class="mh-footer__news">
+        {%- if section.settings.newsletter_heading != blank -%}
+          <h2 class="mh-footer__news-heading">{{ section.settings.newsletter_heading | escape }}</h2>
+        {%- endif -%}
+        {%- form 'customer', id: 'MhFooterNewsletter', class: 'mh-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="mh-footer__msg" role="status" tabindex="-1" autofocus>{{ 'newsletter.success' | t }}</p>
+          {%- else -%}
+            <label class="visually-hidden" for="MhFooterEmail">{{ 'newsletter.label' | t }}</label>
+            <input
+              id="MhFooterEmail"
+              class="mh-footer__input"
+              type="email"
+              name="contact[email]"
+              value="{{ form.email }}"
+              autocomplete="email"
+              placeholder="{{ 'newsletter.label' | t }}"
+              required
+              {% if form.errors %}
+                aria-invalid="true" aria-describedby="MhFooterError"
+              {% endif %}
+            >
+            <button type="submit" class="mh-footer__submit">{{ section.settings.newsletter_button | escape }}</button>
+            {%- if form.errors -%}
+              <p class="mh-footer__msg" id="MhFooterError">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+
+    <mh-footer-stage class="mh-footer__stage">
+      <ul class="mh-footer__pills list-unstyled" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign i = forloop.index0 | modulo: 12
+            assign x = forloop.index0 | times: 92 | divided_by: pill_count | plus: 2
+          -%}
+          <li
+            class="mh-footer__pill-wrap"
+            style="--x: {{ x }}%; --y: {{ lifts[i] }}%; --r: {{ tilts[i] }}deg; --d: {{ forloop.index0 | times: 90 }}ms;"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.link != blank -%}
+              <a
+                class="mh-footer__pill{% if block.settings.filled %} mh-footer__pill--filled{% endif %}"
+                href="{{ block.settings.link }}"
+                {% if block.settings.new_tab %}
+                  target="_blank" rel="noopener"
+                {% endif %}
+              >
+                {{- block.settings.label | escape -}}
+              </a>
+            {%- else -%}
+              <span class="mh-footer__pill{% if block.settings.filled %} mh-footer__pill--filled{% endif %}">
+                {{- block.settings.label | escape -}}
+              </span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="mh-footer__mark">
+        {%- render 'mh-logo', variant: 'wordmark', width: 1600 -%}
+      </div>
+    </mh-footer-stage>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .mh-footer {
+    padding: 1.2rem;
+  }
+
+  .mh-footer__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2.4rem;
+    padding: 2.4rem 2rem 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .mh-footer {
+      padding: 2rem;
+    }
+
+    .mh-footer__card {
+      border-radius: 3.2rem;
+      padding: 3.2rem 4rem 0;
+    }
+  }
+
+  .mh-footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    font-size: 1.3rem;
+  }
+
+  .mh-footer__copy {
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .mh-footer .mh-footer__policies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    margin: 0.6rem 0 0;
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+
+  .mh-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .mh-footer__policies a:hover,
+  .mh-footer__contact:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+
+  .mh-footer__contact {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .mh-footer__news {
+    max-width: 44rem;
+    margin: 4rem 0 0;
+  }
+
+  .mh-footer__news-heading {
+    margin: 0 0 1.2rem;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    letter-spacing: -0.01em;
+  }
+
+  .mh-footer__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .mh-footer__input {
+    flex: 1 1 20rem;
+    min-width: 0;
+    height: 4.6rem;
+    padding: 0 2rem;
+    border: 0.15rem solid rgba(var(--color-foreground), 0.5);
+    border-radius: 4rem;
+    background: transparent;
+    color: rgb(var(--color-foreground));
+    font: inherit;
+    font-size: 1.5rem;
+  }
+
+  .mh-footer__input::placeholder {
+    color: rgba(var(--color-foreground), 0.6);
+  }
+
+  .mh-footer__input:focus-visible,
+  .mh-footer__submit:focus-visible,
+  .mh-footer a:focus-visible {
+    outline: 0.2rem solid rgb(var(--mh-lime));
+    outline-offset: 0.3rem;
+  }
+
+  .mh-footer__submit {
+    height: 4.6rem;
+    padding: 0 2.4rem;
+    border: 0;
+    border-radius: 4rem;
+    background: rgb(var(--color-foreground));
+    color: rgb(var(--color-background));
+    font: inherit;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mh-footer__msg {
+    flex-basis: 100%;
+    margin: 0.4rem 0 0;
+    font-size: 1.3rem;
+  }
+
+  /* Stage: a band for the pills, then the wordmark bleeding off the bottom edge */
+  mh-footer-stage.mh-footer__stage {
+    display: block;
+    position: relative;
+    margin-top: 3.2rem;
+    padding-top: clamp(11rem, 16vw, 22rem);
+  }
+
+  .mh-footer__mark {
+    margin-bottom: -2.5%;
+    line-height: 0;
+  }
+
+  .mh-footer__mark .mh-logo {
+    width: 100%;
+  }
+
+  .mh-footer .mh-footer__pills {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(clamp(11rem, 16vw, 22rem) + 4vw);
+    margin: 0;
+    padding: 0;
+    z-index: 1;
+  }
+
+  .mh-footer__pill-wrap {
+    position: absolute;
+    left: var(--x);
+    bottom: var(--y);
+    rotate: var(--r);
+    transition: translate 0.9s cubic-bezier(0.34, 1.5, 0.6, 1) var(--d), opacity 0.3s ease var(--d);
+  }
+
+  /* Pills wait above the card until the footer scrolls into view (:defined = only once the JS has run) */
+  mh-footer-stage:defined:not(.is-in) .mh-footer__pill-wrap {
+    translate: 0 -60vh;
+    opacity: 0;
+  }
+
+  .mh-footer__pill {
+    display: inline-block;
+    padding: 0.7rem 1.8rem;
+    border: 0.15rem solid rgb(var(--color-foreground));
+    border-radius: 4rem;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    font-size: clamp(1.3rem, 1.6vw, 2rem);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, scale 0.2s ease;
+  }
+
+  .mh-footer__pill--filled {
+    background: rgb(var(--mh-lime));
+    border-color: rgb(var(--mh-lime));
+    color: rgb(var(--mh-cocoa));
+  }
+
+  a.mh-footer__pill:hover {
+    background: rgb(var(--color-foreground));
+    color: rgb(var(--color-background));
+    scale: 1.06;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mh-footer__pill-wrap,
+    .mh-footer__pill {
+      transition: none;
+    }
+
+    mh-footer-stage:defined:not(.is-in) .mh-footer__pill-wrap {
+      translate: none;
+      opacity: 1;
+    }
+  }
+
+  .shopify-design-mode mh-footer-stage .mh-footer__pill-wrap {
+    translate: none;
+    opacity: 1;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('mh-footer-stage')) {
+    customElements.define(
+      'mh-footer-stage',
+      class MhFooterStage extends HTMLElement {
+        connectedCallback() {
+          if (!('IntersectionObserver' in window)) return this.classList.add('is-in');
+          this.io = new IntersectionObserver(
+            (entries) => {
+              if (!entries.some((e) => e.isIntersecting)) return;
+              this.classList.add('is-in');
+              this.io.disconnect();
+            },
+            { threshold: 0.3 }
+          );
+          this.io.observe(this);
+        }
+
+        disconnectedCallback() {
+          this.io?.disconnect();
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Machhli footer",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "copyright", "label": "Copyright name", "info": "Defaults to the store name" },
+    { "type": "checkbox", "id": "show_policies", "label": "Show policy links", "default": true },
+    { "type": "text", "id": "contact_label", "label": "Contact link label", "default": "Hit us up." },
+    { "type": "url", "id": "contact_link", "label": "Contact link", "info": "Defaults to /pages/contact" },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "newsletter_enable", "label": "Show email signup", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Get early access" },
+    { "type": "text", "id": "newsletter_button", "label": "Button label", "default": "Join" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Page behind the card", "default": "scheme-1" },
+    { "type": "color_scheme", "id": "card_scheme", "label": "Card", "default": "scheme-4" }
+  ],
+  "blocks": [
+    {
+      "type": "pill",
+      "name": "Link pill",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Instagram" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "new_tab", "label": "Open in a new tab", "default": false },
+        { "type": "checkbox", "id": "filled", "label": "Highlight (lime fill)", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Machhli footer",
+      "blocks": [
+        { "type": "pill", "settings": { "label": "Swim", "link": "/collections/all" } },
+        { "type": "pill", "settings": { "label": "Resort", "link": "/collections/all" } },
+        { "type": "pill", "settings": { "label": "Escape", "link": "/pages/escape" } },
+        { "type": "pill", "settings": { "label": "Instagram", "filled": true } },
+        { "type": "pill", "settings": { "label": "Email", "link": "/pages/contact" } },
+        { "type": "pill", "settings": { "label": "Search", "link": "/search" } }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}
