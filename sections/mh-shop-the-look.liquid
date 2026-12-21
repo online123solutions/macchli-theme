@@ -146,7 +146,7 @@
             );
             // Clicking a side piece brings it to the centre
             items.forEach((item, i) => item.addEventListener('click', () => item !== state.active && this.go(state, i)));
-            // Start on the middle piece so there is something on both sides
+            // Start on the middle piece so there are pieces on both sides
             const mid = items[Math.floor(items.length / 2)];
             if (mid) track.scrollLeft = mid.offsetLeft - (track.clientWidth - mid.offsetWidth) / 2;
             this.update(state);
