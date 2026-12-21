@@ -1,7 +1,7 @@
 {%- comment -%}
   Mix & match: two stacked carousels (tops above bottoms). Shoppers swipe each row, the centred
   piece of each row makes the outfit, and "Add the set to cart" adds both in one AJAX Cart API call.
-  Each block is one piece; with no product picked it shows its bundled illustration (assets/mh-art-*.svg).
+  Each block is one piece; with no product picked it shows its bundled photo (assets/mh-mix-*.jpg).
   NOTE: items are added at their normal prices. A set discount needs an automatic discount or Shopify Bundles.
 {%- endcomment -%}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -57,7 +57,7 @@
               assign row_label = section.settings.bottoms_label
             endif
           -%}
-          <div class="mh-mix__row" data-row>
+          <div class="mh-mix__row mh-mix__row--{% if row == 1 %}top{% else %}bottom{% endif %}" data-row>
             <p class="mh-mix__row-label">{{ row_label | escape }}</p>
             <button type="button" class="mh-mix__arrow mh-mix__arrow--prev" data-dir="-1" aria-label="Previous {{ row_label | escape }}">
               <span aria-hidden="true">←</span>
@@ -80,7 +80,7 @@
                         | image_tag: widths: '300, 450, 600', sizes: '(min-width: 990px) 20vw, 50vw', loading: 'lazy', alt: p.title
                       }}
                     {%- elsif block.settings.art != blank -%}
-                      <img src="{{ block.settings.art | asset_url }}" alt="{{ name | escape }}" width="240" height="160" loading="lazy">
+                      <img src="{{ block.settings.art | asset_url }}" alt="{{ name | escape }}" width="300" height="260" loading="lazy">
                     {%- endif -%}
                   </div>
                   <div class="mh-mix__caption">
@@ -161,9 +161,12 @@
             if (Math.abs(item.offsetLeft + item.offsetWidth / 2 - mid) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - mid)) best = item;
           }
           if (!best || best === state.active) return;
-          state.items.forEach((item) => {
+          const idx = state.items.indexOf(best);
+          state.items.forEach((item, i) => {
             const on = item === best;
             item.classList.toggle('is-active', on);
+            item.classList.toggle('is-prev', i < idx);
+            item.classList.toggle('is-next', i > idx);
             item.querySelectorAll('a, select').forEach((el) => (el.tabIndex = on ? 0 : -1));
           });
           state.active = best;
@@ -288,16 +291,16 @@
     margin-top: 1rem;
   }
 
-  /* Stage: a soft rounded backdrop that the two rows sit on */
+  /* Stage: the centred top and bottom meet in the middle as one outfit card;
+     side pieces angle away like a coverflow */
   .mh-mix__stage {
-    --mh-piece: clamp(15rem, 44vw, 26rem);
+    --mh-piece: clamp(17rem, 46vw, 28rem);
     margin-top: 2.4rem;
-    padding: 1.6rem 0;
+    padding: 2rem 0;
     border-radius: 2.4rem;
     background:
-      radial-gradient(60% 50% at 50% 30%, rgba(var(--mh-sun), 0.22), transparent 70%),
-      radial-gradient(60% 50% at 50% 75%, rgba(var(--mh-berry), 0.16), transparent 70%),
-      rgba(var(--color-foreground), 0.04);
+      radial-gradient(40% 55% at 50% 50%, rgba(var(--mh-sun), 0.3), transparent 70%),
+      rgba(var(--color-foreground), 0.05);
     overflow: hidden;
   }
 
@@ -306,13 +309,12 @@
   }
 
   .mh-mix__row + .mh-mix__row {
-    margin-top: -1.2rem;
+    margin-top: 0.4rem;
   }
 
   .mh-mix__row-label {
     position: absolute;
-    top: 0.4rem;
-    left: 1.6rem;
+    left: 2rem;
     z-index: 2;
     margin: 0;
     font-size: 1.1rem;
@@ -320,6 +322,14 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: rgba(var(--color-foreground), 0.6);
+  }
+
+  .mh-mix__row--top .mh-mix__row-label {
+    top: 0;
+  }
+
+  .mh-mix__row--bottom .mh-mix__row-label {
+    bottom: 0;
   }
 
   /* Two classes so the side padding beats Dawn's .list-unstyled { padding: 0 } */
@@ -345,9 +355,16 @@
   .mh-mix__item {
     flex: 0 0 var(--mh-piece);
     scroll-snap-align: center;
-    display: grid;
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
     cursor: pointer;
+  }
+
+  /* Caption above the top and below the bottom, so the two photos touch */
+  .mh-mix__row--top .mh-mix__item {
+    flex-direction: column-reverse;
   }
 
   .mh-mix__item.is-active {
@@ -356,41 +373,61 @@
 
   .mh-mix__art {
     width: 100%;
+    aspect-ratio: 8 / 7;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    background: rgba(var(--color-foreground), 0.08);
+    transform: perspective(80rem) rotateY(var(--mh-ry, 0deg)) scale(var(--mh-s, 0.78));
+    opacity: 0.45;
+    filter: grayscale(0.6);
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease, filter 0.5s ease,
+      border-radius 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .mh-mix__row--bottom .mh-mix__art {
     aspect-ratio: 3 / 2;
-    display: grid;
-    place-items: center;
-    scale: 0.62;
-    opacity: 0.55;
-    filter: saturate(0.6);
-    transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease, filter 0.5s ease, rotate 0.5s ease;
   }
 
-  .mh-mix__item:nth-child(odd) .mh-mix__art {
-    rotate: -6deg;
+  .mh-mix__item.is-prev .mh-mix__art {
+    --mh-ry: 35deg;
+    transform-origin: right center;
   }
 
-  .mh-mix__item:nth-child(even) .mh-mix__art {
-    rotate: 6deg;
+  .mh-mix__item.is-next .mh-mix__art {
+    --mh-ry: -35deg;
+    transform-origin: left center;
+  }
+
+  .mh-mix__item:hover:not(.is-active) .mh-mix__art {
+    opacity: 0.75;
   }
 
   .mh-mix__item.is-active .mh-mix__art {
-    scale: 1;
+    --mh-s: 1;
     opacity: 1;
-    filter: drop-shadow(0 1.2rem 1.6rem rgba(var(--mh-cocoa), 0.2));
-    rotate: 0deg;
+    filter: none;
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.35);
+  }
+
+  .mh-mix__row--top .is-active .mh-mix__art {
+    border-radius: 1.6rem 1.6rem 0.4rem 0.4rem;
+  }
+
+  .mh-mix__row--bottom .is-active .mh-mix__art {
+    border-radius: 0.4rem 0.4rem 1.6rem 1.6rem;
   }
 
   .mh-mix__art img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
   }
 
   .mh-mix__caption {
     display: grid;
     justify-items: center;
     gap: 0.4rem;
-    min-height: 4.4rem;
     text-align: center;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -437,7 +474,7 @@
 
   .mh-mix__arrow {
     position: absolute;
-    top: 38%;
+    top: 50%;
     z-index: 2;
     display: grid;
     place-items: center;
@@ -519,7 +556,7 @@
       "settings": [
         { "type": "product", "id": "product", "label": "Product", "info": "Use a cut-out photo on a plain background for the best look." },
         { "type": "text", "id": "title", "label": "Name (when no product is picked)", "default": "Bikini top" },
-        { "type": "text", "id": "art", "label": "Bundled illustration (when no product is picked)", "info": "e.g. mh-art-top-1.svg" }
+        { "type": "text", "id": "art", "label": "Bundled photo (when no product is picked)", "info": "e.g. mh-mix-top-pink.jpg" }
       ]
     },
     {
@@ -528,7 +565,7 @@
       "settings": [
         { "type": "product", "id": "product", "label": "Product", "info": "Use a cut-out photo on a plain background for the best look." },
         { "type": "text", "id": "title", "label": "Name (when no product is picked)", "default": "Bikini bottom" },
-        { "type": "text", "id": "art", "label": "Bundled illustration (when no product is picked)", "info": "e.g. mh-art-bottom-1.svg" }
+        { "type": "text", "id": "art", "label": "Bundled photo (when no product is picked)", "info": "e.g. mh-mix-bottom-pink.jpg" }
       ]
     }
   ],
@@ -536,12 +573,12 @@
     {
       "name": "Machhli mix & match",
       "blocks": [
-        { "type": "top", "settings": { "title": "Sol bandeau", "art": "mh-art-top-1.svg" } },
-        { "type": "top", "settings": { "title": "Picnic triangle", "art": "mh-art-top-2.svg" } },
-        { "type": "top", "settings": { "title": "Stripe scoop", "art": "mh-art-top-3.svg" } },
-        { "type": "bottom", "settings": { "title": "Stripe high-waist", "art": "mh-art-bottom-1.svg" } },
-        { "type": "bottom", "settings": { "title": "Picnic cheeky", "art": "mh-art-bottom-2.svg" } },
-        { "type": "bottom", "settings": { "title": "Sol tie-side", "art": "mh-art-bottom-3.svg" } }
+        { "type": "top", "settings": { "title": "Flamingo top", "art": "mh-mix-top-pink.jpg" } },
+        { "type": "top", "settings": { "title": "Lagoon top", "art": "mh-mix-top-blue.jpg" } },
+        { "type": "top", "settings": { "title": "Mango top", "art": "mh-mix-top-yellow.jpg" } },
+        { "type": "bottom", "settings": { "title": "Flamingo bottom", "art": "mh-mix-bottom-pink.jpg" } },
+        { "type": "bottom", "settings": { "title": "Lagoon bottom", "art": "mh-mix-bottom-blue.jpg" } },
+        { "type": "bottom", "settings": { "title": "Mango bottom", "art": "mh-mix-bottom-yellow.jpg" } }
       ]
     }
   ]

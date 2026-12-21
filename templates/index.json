@@ -111,43 +111,43 @@
         "t1": {
           "type": "top",
           "settings": {
-            "title": "Sol bandeau",
-            "art": "mh-art-top-1.svg"
+            "title": "Flamingo top",
+            "art": "mh-mix-top-pink.jpg"
           }
         },
         "t2": {
           "type": "top",
           "settings": {
-            "title": "Picnic triangle",
-            "art": "mh-art-top-2.svg"
+            "title": "Lagoon top",
+            "art": "mh-mix-top-blue.jpg"
           }
         },
         "t3": {
           "type": "top",
           "settings": {
-            "title": "Stripe scoop",
-            "art": "mh-art-top-3.svg"
+            "title": "Mango top",
+            "art": "mh-mix-top-yellow.jpg"
           }
         },
         "b1": {
           "type": "bottom",
           "settings": {
-            "title": "Stripe high-waist",
-            "art": "mh-art-bottom-1.svg"
+            "title": "Flamingo bottom",
+            "art": "mh-mix-bottom-pink.jpg"
           }
         },
         "b2": {
           "type": "bottom",
           "settings": {
-            "title": "Picnic cheeky",
-            "art": "mh-art-bottom-2.svg"
+            "title": "Lagoon bottom",
+            "art": "mh-mix-bottom-blue.jpg"
           }
         },
         "b3": {
           "type": "bottom",
           "settings": {
-            "title": "Sol tie-side",
-            "art": "mh-art-bottom-3.svg"
+            "title": "Mango bottom",
+            "art": "mh-mix-bottom-yellow.jpg"
           }
         }
       },
