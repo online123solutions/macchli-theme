@@ -136,7 +136,11 @@
   }
 
   .mh-discovery__statement em {
-    font: inherit;
+    font-family: var(--mh-font-accent);
+    font-style: var(--mh-font-accent-style);
+    font-weight: var(--mh-font-accent-weight);
+    font-size: 1.12em;
+    letter-spacing: 0;
   }
 
   .mh-discovery__link {
@@ -223,7 +227,7 @@
       "type": "inline_richtext",
       "id": "story_heading",
       "label": "Statement",
-      "default": "Swimwear that feels as good as it looks, made for every body."
+      "default": "Swimwear that feels as good as it <em>looks</em>, made for every body. सबके लिए।"
     },
     {
       "type": "richtext",

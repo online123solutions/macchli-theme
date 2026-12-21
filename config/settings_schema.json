@@ -130,6 +130,13 @@
         "info": "Bold headings in the same simple font as the menu and body text. Turn off to use Clarendon or the heading font picked under Typography."
       },
       {
+        "type": "font_picker",
+        "id": "mh_accent_font",
+        "default": "playfair_display_i4",
+        "label": "Accent font",
+        "info": "Used for words in italics inside headings and statements, e.g. \"looks\". Select a word in the editor and press I."
+      },
+      {
         "type": "checkbox",
         "id": "mh_use_clarendon",
         "default": false,

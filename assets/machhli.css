@@ -880,3 +880,12 @@ cart-drawer .cart__login-paragraph {
 .utility-bar--bottom-border {
   border-bottom-color: rgba(var(--color-foreground), 0.2);
 }
+
+/* Accent font (Theme settings > Machhli brand > Typography): any italic word in a heading */
+.mh-heading em,
+.mh-display em {
+  font-family: var(--mh-font-accent);
+  font-style: var(--mh-font-accent-style);
+  font-weight: var(--mh-font-accent-weight);
+  letter-spacing: 0;
+}
