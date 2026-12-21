@@ -1,15 +1,38 @@
 {% doc %}
   Full-screen intro: the machhli logo wipes in, then the screen lifts away.
-  Shown once per browser session, skipped in the theme editor and for reduced motion.
-  Pure CSS timing, so it always clears even if JavaScript fails.
+  Shown whenever the site is opened or reloaded (not when clicking between its own pages),
+  skipped in the theme editor and for reduced motion. It holds until the page has loaded (at most 4s);
+  without JavaScript the plain CSS timer still clears it.
 {% enddoc %}
 <script>
-  try {
-    if (sessionStorage.getItem('mh-loaded') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('mh-no-loader');
+  (function () {
+    var html = document.documentElement;
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var internal =
+        document.referrer && new URL(document.referrer).origin === location.origin && !(nav && nav.type === 'reload');
+      if (internal || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        html.classList.add('mh-no-loader');
+        return;
+      }
+    } catch (e) {
+      return;
     }
-    sessionStorage.setItem('mh-loaded', '1');
-  } catch (e) {}
+    html.classList.add('mh-loading');
+    var done = false;
+    function lift() {
+      if (done) return;
+      done = true;
+      // Lift now, or once the logo has finished drawing (1.5s in) if the page loaded faster than that
+      var wait = Math.max(0, 1500 - performance.now());
+      html.style.setProperty('--mh-loader-delay', wait + 'ms');
+      // Hero letters start as the screen lifts away (their delay was paused while loading)
+      html.style.setProperty('--mh-hero-after-loader', wait + 450 + 'ms');
+      html.classList.remove('mh-loading');
+    }
+    addEventListener('load', lift);
+    setTimeout(lift, 4000);
+  })();
 </script>
 <div class="mh-loader" aria-hidden="true">
   <div class="mh-loader__logo">{% render 'mh-logo', width: 360 %}</div>
@@ -24,7 +47,15 @@
     background: rgb(var(--mh-sand));
     color: rgb(var(--mh-cocoa));
     pointer-events: none;
-    animation: mh-loader-out 0.7s cubic-bezier(0.7, 0, 0.3, 1) 1.5s forwards;
+    animation: mh-loader-out 0.7s cubic-bezier(0.7, 0, 0.3, 1) var(--mh-loader-delay, 1.5s) forwards;
+  }
+  .mh-loading .mh-loader {
+    animation: none;
+  }
+  /* The hero logo waits for the loader to lift */
+  .mh-loading .mh-hero__brand .mh-logo,
+  .mh-loading .mh-hero__brand .mh-logo path {
+    animation-play-state: paused;
   }
   .mh-loader__logo {
     width: min(36rem, 70vw);

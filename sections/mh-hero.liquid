@@ -454,7 +454,7 @@
     /* Wait for the logo intro screen (snippets/mh-loader) to lift before the hero logo arrives */
     html:not(.mh-no-loader):not(.shopify-design-mode) .mh-hero--after-loader .mh-hero__brand .mh-logo {
       animation-delay: 1.75s;
-      --mh-logo-delay: 1.75s;
+      --mh-logo-delay: var(--mh-hero-after-loader, 1.75s);
     }
 
     /* SVG wordmark: split-text intro, each letter (one path per letter) rises in turn */
