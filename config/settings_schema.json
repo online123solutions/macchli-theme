@@ -33,6 +33,13 @@
         "info": "Turn on after adding assets/logo-wordmark.svg and assets/logo-monogram.svg (use fill=\"currentColor\" so they recolour per scheme). Until then a text placeholder shows. An uploaded logo image above overrides the wordmark."
       },
       {
+        "type": "checkbox",
+        "id": "mh_loader",
+        "default": true,
+        "label": "Logo intro animation",
+        "info": "Full-screen logo reveal on the first page a visitor opens each visit. Skipped in the editor and for visitors who reduce motion."
+      },
+      {
         "type": "image_picker",
         "id": "favicon",
         "label": "t:settings_schema.logo.settings.favicon.label",

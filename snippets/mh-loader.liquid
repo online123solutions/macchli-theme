@@ -1,0 +1,55 @@
+{% doc %}
+  Full-screen intro: the machhli logo wipes in, then the screen lifts away.
+  Shown once per browser session, skipped in the theme editor and for reduced motion.
+  Pure CSS timing, so it always clears even if JavaScript fails.
+{% enddoc %}
+<script>
+  try {
+    if (sessionStorage.getItem('mh-loaded') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('mh-no-loader');
+    }
+    sessionStorage.setItem('mh-loaded', '1');
+  } catch (e) {}
+</script>
+<div class="mh-loader" aria-hidden="true">
+  <div class="mh-loader__logo">{% render 'mh-logo', width: 360 %}</div>
+</div>
+<style>
+  .mh-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: rgb(var(--mh-sand));
+    color: rgb(var(--mh-cocoa));
+    pointer-events: none;
+    animation: mh-loader-out 0.7s cubic-bezier(0.7, 0, 0.3, 1) 1.5s forwards;
+  }
+  .mh-loader__logo {
+    width: min(36rem, 70vw);
+    clip-path: inset(0 100% 0 0);
+    animation: mh-loader-wipe 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.15s forwards,
+      mh-loader-settle 1.4s ease-out 0.15s both;
+  }
+  .mh-loader__logo .mh-logo {
+    width: 100%;
+  }
+  .mh-no-loader .mh-loader,
+  .shopify-design-mode .mh-loader {
+    display: none;
+  }
+  @keyframes mh-loader-wipe {
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes mh-loader-settle {
+    from { scale: 1.08; }
+    to { scale: 1; }
+  }
+  @keyframes mh-loader-out {
+    to { translate: 0 -100%; visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mh-loader { display: none; }
+  }
+</style>
