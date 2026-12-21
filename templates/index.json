@@ -68,7 +68,7 @@
       "type": "mh-brand-discovery",
       "settings": {
         "signup_scheme": "scheme-3",
-        "story_heading": "Swimwear that feels as good as it <em>looks</em>, made for every body. सबके लिए।",
+        "story_heading": "Swimwear that feels as good as it <em>looks</em>, made for every body.",
         "story_scheme": "scheme-1"
       }
     },
@@ -79,6 +79,7 @@
           "type": "column",
           "settings": {
             "title": "Bikini",
+            "title_hi": "बिकिनी",
             "collection": "bikini",
             "link_label": "Shop bikinis",
             "color_scheme": "scheme-7",
@@ -89,6 +90,7 @@
           "type": "column",
           "settings": {
             "title": "Monokini",
+            "title_hi": "मोनोकिनी",
             "collection": "monokini",
             "link_label": "Shop monokinis",
             "color_scheme": "scheme-7",
@@ -174,7 +176,7 @@
       ],
       "settings": {
         "color_scheme": "scheme-4",
-        "text": "<p>अपनी जोड़ी खुद बनाओ। Pick a top, pick a bottom, then take the set to the beach.</p>",
+        "text": "<p>Pick a top, pick a bottom, then take the set to the beach.</p>",
         "default_image": "mh-photo-look-fruit-stand.jpg",
         "show_image": false
       }
@@ -183,7 +185,7 @@
       "type": "mh-escape-teaser",
       "settings": {
         "color_scheme": "scheme-5",
-        "text": "<p>Real girls, real trips, real Machhli. छुट्टी mode on.</p>",
+        "text": "<p>Real girls, real trips, real Machhli.</p>",
         "button_link": "shopify://pages/escape"
       }
     },
@@ -225,7 +227,8 @@
       ],
       "settings": {
         "collection": "swim",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "padding_bottom": 0
       }
     },
     "social": {

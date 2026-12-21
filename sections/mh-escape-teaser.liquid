@@ -13,7 +13,7 @@
         {%- if section.settings.eyebrow != blank -%}
           <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
-        <h2 class="mh-heading">{{ section.settings.heading }}</h2>
+        <h2 class="mh-heading">{{ section.settings.heading }}{%- if section.settings.heading_hi != blank %} <span class="mh-hi" lang="hi">{{ section.settings.heading_hi | escape }}</span>{%- endif -%}</h2>
         {%- if section.settings.text != blank -%}
           <div class="rte mh-escape-teaser__text">{{ section.settings.text }}</div>
         {%- endif -%}
@@ -221,6 +221,7 @@
     },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Escape /" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Postcards from your summer" },
+    { "type": "text", "id": "heading_hi", "label": "Hindi keyword", "info": "Small Hindi word shown beside the heading", "default": "छुट्टी" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Real girls, real trips, real Machhli.</p>" },
     {
       "type": "metaobject_list",

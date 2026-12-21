@@ -14,7 +14,7 @@
       {%- if section.settings.signup_eyebrow != blank -%}
         <p class="mh-eyebrow">{{ section.settings.signup_eyebrow | escape }}</p>
       {%- endif -%}
-      <h2 class="mh-heading">{{ section.settings.signup_heading }}</h2>
+      <h2 class="mh-heading">{{ section.settings.signup_heading }}{%- if section.settings.signup_heading_hi != blank %} <span class="mh-hi" lang="hi">{{ section.settings.signup_heading_hi | escape }}</span>{%- endif -%}</h2>
       {%- if section.settings.signup_text != blank -%}
         <div class="mh-discovery__text rte">{{ section.settings.signup_text }}</div>
       {%- endif -%}
@@ -66,7 +66,7 @@
       {%- if section.settings.story_eyebrow != blank -%}
         <p class="mh-eyebrow">{{ section.settings.story_eyebrow | escape }}</p>
       {%- endif -%}
-      <p class="mh-discovery__statement">{{ section.settings.story_heading }}</p>
+      <p class="mh-discovery__statement">{{ section.settings.story_heading }}{%- if section.settings.story_heading_hi != blank %} <span class="mh-hi" lang="hi">{{ section.settings.story_heading_hi | escape }}</span>{%- endif -%}</p>
       {%- if section.settings.story_text != blank -%}
         <div class="mh-discovery__text rte">{{ section.settings.story_text }}</div>
       {%- endif -%}
@@ -217,17 +217,19 @@
     },
     { "type": "text", "id": "signup_eyebrow", "label": "Eyebrow", "default": "Early access" },
     { "type": "inline_richtext", "id": "signup_heading", "label": "Heading", "default": "Be first in the water" },
+    { "type": "text", "id": "signup_heading_hi", "label": "Hindi keyword", "info": "Small Hindi word shown beside the heading", "default": "पानी में" },
     { "type": "richtext", "id": "signup_text", "label": "Text", "default": "<p>Get early access to new drops, limited collections and exclusive offers.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign me up" },
     { "type": "text", "id": "success_message", "label": "Success message", "default": "You're on the list. See you by the water." },
     { "type": "header", "content": "Brand story panel" },
     { "type": "color_scheme", "id": "story_scheme", "label": "Colour scheme", "default": "scheme-1" },
+    { "type": "text", "id": "story_heading_hi", "label": "Statement Hindi keyword", "info": "Small Hindi word shown beside the statement", "default": "सबके लिए" },
     { "type": "text", "id": "story_eyebrow", "label": "Eyebrow", "default": "Our story /" },
     {
       "type": "inline_richtext",
       "id": "story_heading",
       "label": "Statement",
-      "default": "Swimwear that feels as good as it <em>looks</em>, made for every body. सबके लिए।"
+      "default": "Swimwear that feels as good as it <em>looks</em>, made for every body."
     },
     {
       "type": "richtext",

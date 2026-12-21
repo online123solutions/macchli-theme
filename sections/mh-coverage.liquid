@@ -8,13 +8,12 @@
   class="mh-coverage color-{{ section.settings.color_scheme }} gradient mh-section-pad"
   style="--mh-pad-top: {{ section.settings.padding_top }}px; --mh-pad-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  <div class="page-width">
-    <div class="mh-coverage__header">
+  <div class="page-width mh-coverage__header">
       {%- if section.settings.eyebrow != blank -%}
         <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
-      <h2 class="mh-heading">{{ section.settings.heading }}</h2>
-    </div>
+      <h2 class="mh-heading">{{ section.settings.heading }}{%- if section.settings.heading_hi != blank %} <span class="mh-hi" lang="hi">{{ section.settings.heading_hi | escape }}</span>{%- endif -%}</h2>
+  </div>
 
     <ul class="mh-coverage__tiles list-unstyled" role="list" style="--mh-tiles: {{ section.blocks.size | at_least: 1 }};">
       {%- for block in section.blocks -%}
@@ -47,25 +46,25 @@
           </a>
         </li>
       {%- endfor -%}
-    </ul>
-  </div>
+  </ul>
 </div>
 
 {% stylesheet %}
+  /* padding, not margin: Dawn's .page-width resets margins */
   .mh-coverage__header {
-    margin-bottom: 3rem;
+    padding-bottom: 3rem;
   }
 
   .mh-coverage__tiles {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.2rem;
+    gap: 0;
+    margin: 0;
   }
 
   @media screen and (min-width: 750px) {
     .mh-coverage__tiles {
       grid-template-columns: repeat(var(--mh-tiles), 1fr);
-      gap: 2rem;
     }
   }
 
@@ -157,6 +156,7 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find your fit /" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Shop by coverage" },
+    { "type": "text", "id": "heading_hi", "label": "Hindi keyword", "info": "Small Hindi word shown beside the heading", "default": "अपना फ़िट" },
     { "type": "collection", "id": "collection", "label": "Collection to filter", "info": "Usually Swim. Needs the Coverage filter enabled in Search & Discovery." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
