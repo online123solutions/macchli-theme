@@ -322,7 +322,8 @@
     color: rgba(var(--color-foreground), 0.6);
   }
 
-  .mh-mix__track {
+  /* Two classes so the side padding beats Dawn's .list-unstyled { padding: 0 } */
+  .mh-mix__row .mh-mix__track {
     display: flex;
     margin: 0;
     padding: 0 calc(50% - var(--mh-piece) / 2);
@@ -359,7 +360,7 @@
     display: grid;
     place-items: center;
     scale: 0.62;
-    opacity: 0.4;
+    opacity: 0.55;
     filter: saturate(0.6);
     transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease, filter 0.5s ease, rotate 0.5s ease;
   }
