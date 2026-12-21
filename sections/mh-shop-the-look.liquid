@@ -149,9 +149,19 @@
           const before = state.active ? state.items.map((item) => item.getBoundingClientRect().left) : null;
           const ai = state.items.indexOf(active);
           const mid = Math.floor(n / 2);
+          const oldOrder = state.items.map((item) => Number(item.style.order));
           state.items.forEach((item, i) => (item.style.order = (((i - ai + mid) % n) + n) % n));
           if (before && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const shift = Number(active.style.order) - oldOrder[ai];
             state.items.forEach((item, i) => {
+              // A panel that wraps round to the other end fades in there instead of sliding across the row
+              if (Number(item.style.order) - oldOrder[i] !== shift) {
+                item.animate(
+                  [{ opacity: 0, scale: 0.9 }, { opacity: 0, scale: 0.9, offset: 0.4 }, { opacity: 1, scale: 1 }],
+                  { duration: 700, easing: 'ease-out' }
+                );
+                return;
+              }
               const dx = before[i] - item.getBoundingClientRect().left;
               if (dx) item.animate([{ translate: `${dx}px 0` }, { translate: '0 0' }], { duration: 700, easing: 'cubic-bezier(0.25, 1, 0.3, 1)' });
             });
