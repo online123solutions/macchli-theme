@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- liquid
   assign tilts = '-14,10,-22,6,18,-8,24,-4,12,-18,8,-12' | split: ','
-  assign lifts = '30,62,8,44,18,70,26,52,4,38,60,14' | split: ','
+  assign lifts = '8,26,0,16,30,4,20,12,28,2,18,10' | split: ','
   assign pill_count = section.blocks.size | at_least: 1
 -%}
 <footer class="mh-footer color-{{ section.settings.color_scheme }} gradient">
@@ -245,7 +245,7 @@
   .mh-footer .mh-footer__pills {
     position: absolute;
     inset: 0 0 auto;
-    height: calc(clamp(11rem, 16vw, 22rem) + 4vw);
+    height: calc(clamp(11rem, 16vw, 22rem) + 6vw);
     margin: 0;
     padding: 0;
     z-index: 1;
