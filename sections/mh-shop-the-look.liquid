@@ -1,118 +1,202 @@
 {%- comment -%}
-  Shop the look / Shop as a set: lifestyle image + 2–4 products. Shoppers pick a size for each
-  piece, then "Add the set to cart" adds every selected variant in one AJAX Cart API call.
-  NOTE: this only adds the items together at their normal prices. Real bundle pricing
-  (a set discount or a single bundle SKU) needs the Shopify Bundles app or an automatic discount.
+  Mix & match: two stacked carousels (tops above bottoms). Shoppers swipe each row, the centred
+  piece of each row makes the outfit, and "Add the set to cart" adds both in one AJAX Cart API call.
+  Each block is one piece; with no product picked it shows its bundled illustration (assets/mh-art-*.svg).
+  NOTE: items are added at their normal prices. A set discount needs an automatic discount or Shopify Bundles.
 {%- endcomment -%}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
-<mh-shop-look
-  class="mh-look color-{{ section.settings.color_scheme }} gradient mh-section-pad"
+{%- liquid
+  assign tops = section.blocks | where: 'type', 'top'
+  assign bottoms = section.blocks | where: 'type', 'bottom'
+-%}
+
+<mh-mix
+  class="mh-mix color-{{ section.settings.color_scheme }} gradient mh-section-pad"
   style="--mh-pad-top: {{ section.settings.padding_top }}px; --mh-pad-bottom: {{ section.settings.padding_bottom }}px;"
-  data-cart-type="{{ settings.cart_type }}"
   data-cart-url="{{ routes.cart_url }}"
   data-cart-add-url="{{ routes.cart_add_url }}"
 >
-  <div class="page-width mh-look__grid{% if section.settings.image_right %} mh-look__grid--flip{% endif %}">
-    <div class="mh-look__media">
-      {%- if section.settings.image != blank -%}
-        {{
-          section.settings.image
-          | image_url: width: 1800
-          | image_tag:
-            widths: '500, 750, 1000, 1400, 1800',
-            sizes: '(min-width: 990px) 55vw, 100vw',
-            loading: 'lazy'
-        }}
-      {%- else -%}
-        {%- render 'mh-placeholder', index: 3, asset: section.settings.default_image, alt: section.settings.eyebrow -%}
-      {%- endif -%}
-    </div>
+  <div class="page-width mh-mix__grid{% if section.settings.image_right %} mh-mix__grid--flip{% endif %}{% unless section.settings.show_image %} mh-mix__grid--solo{% endunless %}">
+    {%- if section.settings.show_image -%}
+      <div class="mh-mix__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1800
+            | image_tag:
+              widths: '500, 750, 1000, 1400, 1800',
+              sizes: '(min-width: 990px) 45vw, 100vw',
+              loading: 'lazy'
+          }}
+        {%- else -%}
+          {%- render 'mh-placeholder', index: 3, asset: section.settings.default_image, alt: section.settings.eyebrow -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
 
-    <div class="mh-look__panel">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {%- endif -%}
-      <h2 class="mh-heading">{{ section.settings.heading }}</h2>
-      {%- if section.settings.text != blank -%}
-        <div class="rte mh-look__text">{{ section.settings.text }}</div>
-      {%- endif -%}
+    <div class="mh-mix__panel">
+      <div class="mh-mix__intro">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="mh-heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="rte mh-mix__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
 
-      <ul class="mh-look__items list-unstyled" role="list">
-        {%- for block in section.blocks -%}
-          {%- assign p = block.settings.product -%}
-          <li class="mh-look__item" {{ block.shopify_attributes }}>
-            <div class="mh-look__thumb">
-              {%- if p.featured_media -%}
-                {{
-                  p.featured_media
-                  | image_url: width: 240
-                  | image_tag: widths: '120, 240', sizes: '120px', loading: 'lazy', alt: p.title
-                }}
-              {%- else -%}
-                {{ 'product-apparel-1' | placeholder_svg_tag: 'mh-placeholder' }}
-              {%- endif -%}
-            </div>
-            <div class="mh-look__info">
-              {%- if p != blank -%}
-                <a href="{{ p.url }}" class="mh-look__title link">{{ p.title | escape }}</a>
-                {%- render 'price', product: p -%}
-                {%- if p.has_only_default_variant -%}
-                  <input type="hidden" class="mh-look__variant" value="{{ p.selected_or_first_available_variant.id }}" data-title="{{ p.title | escape }}">
-                {%- else -%}
-                  <label class="visually-hidden" for="MhLook-{{ section.id }}-{{ forloop.index }}">
-                    {{- p.options.first | escape }} – {{ p.title | escape -}}
-                  </label>
-                  <select
-                    id="MhLook-{{ section.id }}-{{ forloop.index }}"
-                    class="mh-look__variant select__select"
-                    data-title="{{ p.title | escape }}"
-                    required
-                  >
-                    <option value="" selected disabled>
-                      {{- section.settings.choose_label | escape }}
-                      {{ p.options.first | downcase | escape -}}
-                    </option>
-                    {%- for v in p.variants -%}
-                      <option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %}>
-                        {{- v.title | escape -}}
-                        {%- unless v.available %} – {{ 'products.product.sold_out' | t }}{% endunless -%}
-                      </option>
-                    {%- endfor -%}
-                  </select>
-                {%- endif -%}
-              {%- else -%}
-                <p class="mh-look__title">Choose a product</p>
-                <p class="caption">Select a product for this block in the theme editor.</p>
-              {%- endif -%}
-            </div>
-          </li>
+      <div class="mh-mix__stage">
+        {%- for row in (1..2) -%}
+          {%- liquid
+            if row == 1
+              assign pieces = tops
+              assign row_label = section.settings.tops_label
+            else
+              assign pieces = bottoms
+              assign row_label = section.settings.bottoms_label
+            endif
+          -%}
+          <div class="mh-mix__row" data-row>
+            <p class="mh-mix__row-label">{{ row_label | escape }}</p>
+            <button type="button" class="mh-mix__arrow mh-mix__arrow--prev" data-dir="-1" aria-label="Previous {{ row_label | escape }}">
+              <span aria-hidden="true">←</span>
+            </button>
+            <ul class="mh-mix__track list-unstyled" role="list" tabindex="0" aria-label="{{ row_label | escape }}">
+              {%- for block in pieces -%}
+                {%- liquid
+                  assign p = block.settings.product
+                  assign name = block.settings.title
+                  if p != blank
+                    assign name = p.title
+                  endif
+                -%}
+                <li class="mh-mix__item" data-name="{{ name | escape }}" {{ block.shopify_attributes }}>
+                  <div class="mh-mix__art">
+                    {%- if p.featured_media -%}
+                      {{
+                        p.featured_media
+                        | image_url: width: 600
+                        | image_tag: widths: '300, 450, 600', sizes: '(min-width: 990px) 20vw, 50vw', loading: 'lazy', alt: p.title
+                      }}
+                    {%- elsif block.settings.art != blank -%}
+                      <img src="{{ block.settings.art | asset_url }}" alt="{{ name | escape }}" width="240" height="160" loading="lazy">
+                    {%- endif -%}
+                  </div>
+                  <div class="mh-mix__caption">
+                    {%- if p != blank -%}
+                      <a href="{{ p.url }}" class="mh-mix__name link" tabindex="-1">{{ name | escape }}</a>
+                      {%- render 'price', product: p -%}
+                      {%- if p.has_only_default_variant -%}
+                        <input type="hidden" class="mh-mix__variant" value="{{ p.selected_or_first_available_variant.id }}" data-title="{{ p.title | escape }}">
+                      {%- else -%}
+                        <label class="visually-hidden" for="MhMix-{{ block.id }}">{{ p.options.first | escape }} – {{ p.title | escape }}</label>
+                        <select id="MhMix-{{ block.id }}" class="mh-mix__variant" data-title="{{ p.title | escape }}" tabindex="-1">
+                          <option value="" selected disabled>{{ section.settings.choose_label | escape }} {{ p.options.first | downcase | escape }}</option>
+                          {%- for v in p.variants -%}
+                            <option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %}>
+                              {{- v.title | escape -}}
+                              {%- unless v.available %} – {{ 'products.product.sold_out' | t }}{% endunless -%}
+                            </option>
+                          {%- endfor -%}
+                        </select>
+                      {%- endif -%}
+                    {%- else -%}
+                      <p class="mh-mix__name">{{ name | escape }}</p>
+                      <p class="mh-mix__soon">{{ section.settings.soon_label | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ul>
+            <button type="button" class="mh-mix__arrow mh-mix__arrow--next" data-dir="1" aria-label="Next {{ row_label | escape }}">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         {%- endfor -%}
-      </ul>
+      </div>
 
-      <button type="button" class="button button--full-width mh-look__add">
-        {{- section.settings.button_label | escape -}}
-      </button>
-      <p class="mh-look__message" role="status" aria-live="polite"></p>
+      <div class="mh-mix__actions">
+        <button type="button" class="button button--secondary mh-mix__shuffle">{{ section.settings.shuffle_label | escape }}</button>
+        <button type="button" class="button mh-mix__add">{{ section.settings.button_label | escape }}</button>
+      </div>
+      <p class="mh-mix__message" role="status" aria-live="polite"></p>
     </div>
   </div>
-</mh-shop-look>
+</mh-mix>
 
 {% javascript %}
-  if (!customElements.get('mh-shop-look')) {
+  if (!customElements.get('mh-mix')) {
     customElements.define(
-      'mh-shop-look',
-      class MhShopLook extends HTMLElement {
+      'mh-mix',
+      class MhMix extends HTMLElement {
         connectedCallback() {
-          this.button = this.querySelector('.mh-look__add');
-          this.message = this.querySelector('.mh-look__message');
-          this.button.addEventListener('click', () => this.addSet());
+          this.message = this.querySelector('.mh-mix__message');
+          this.rows = [...this.querySelectorAll('[data-row]')].map((row) => {
+            const track = row.querySelector('.mh-mix__track');
+            const items = [...track.children];
+            const state = { track, items, active: null };
+            let frame;
+            track.addEventListener('scroll', () => {
+              cancelAnimationFrame(frame);
+              frame = requestAnimationFrame(() => this.update(state));
+            }, { passive: true });
+            row.querySelectorAll('.mh-mix__arrow').forEach((b) =>
+              b.addEventListener('click', () => this.go(state, items.indexOf(state.active) + Number(b.dataset.dir)))
+            );
+            // Clicking a side piece brings it to the centre
+            items.forEach((item, i) => item.addEventListener('click', () => item !== state.active && this.go(state, i)));
+            this.update(state);
+            return state;
+          });
+          this.querySelector('.mh-mix__shuffle').addEventListener('click', () => this.shuffle());
+          this.querySelector('.mh-mix__add').addEventListener('click', () => this.addSet());
+        }
+
+        // The piece nearest the centre of the track is the active one
+        update(state) {
+          const mid = state.track.scrollLeft + state.track.clientWidth / 2;
+          let best = state.items[0];
+          for (const item of state.items) {
+            if (Math.abs(item.offsetLeft + item.offsetWidth / 2 - mid) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - mid)) best = item;
+          }
+          if (!best || best === state.active) return;
+          state.items.forEach((item) => {
+            const on = item === best;
+            item.classList.toggle('is-active', on);
+            item.querySelectorAll('a, select').forEach((el) => (el.tabIndex = on ? 0 : -1));
+          });
+          state.active = best;
+        }
+
+        go(state, index) {
+          const n = state.items.length;
+          if (!n) return;
+          const item = state.items[((index % n) + n) % n];
+          const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          state.track.scrollTo({
+            left: item.offsetLeft - (state.track.clientWidth - item.offsetWidth) / 2,
+            behavior: reduce ? 'auto' : 'smooth',
+          });
+        }
+
+        shuffle() {
+          this.rows.forEach((state) => {
+            const n = state.items.length;
+            if (n < 2) return;
+            const current = state.items.indexOf(state.active);
+            this.go(state, (current + 1 + Math.floor(Math.random() * (n - 1))) % n);
+          });
         }
 
         async addSet() {
-          const fields = [...this.querySelectorAll('.mh-look__variant')];
+          const actives = this.rows.map((s) => s.active).filter(Boolean);
+          const fields = actives.map((a) => a.querySelector('.mh-mix__variant'));
+          if (fields.some((f) => !f)) {
+            this.message.textContent = 'This set isn’t in the shop yet. Coming soon!';
+            return;
+          }
           const missing = fields.filter((f) => !f.value);
-          if (!fields.length) return;
           if (missing.length) {
             this.message.textContent = `Please choose a size for: ${missing.map((f) => f.dataset.title).join(', ')}`;
             missing[0].focus();
@@ -126,8 +210,9 @@
             body.sections_url = window.location.pathname;
           }
 
-          this.button.setAttribute('aria-busy', 'true');
-          this.button.disabled = true;
+          const button = this.querySelector('.mh-mix__add');
+          button.setAttribute('aria-busy', 'true');
+          button.disabled = true;
           this.message.textContent = '';
           try {
             const res = await fetch(`${this.dataset.cartAddUrl}.js`, {
@@ -137,7 +222,6 @@
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.description || data.message || 'Could not add the set.');
-
             if (drawer && data.sections) {
               drawer.classList.remove('is-empty');
               drawer.renderContents(data);
@@ -147,8 +231,8 @@
           } catch (e) {
             this.message.textContent = e.message;
           } finally {
-            this.button.disabled = false;
-            this.button.removeAttribute('aria-busy');
+            button.disabled = false;
+            button.removeAttribute('aria-busy');
           }
         }
       }
@@ -157,111 +241,266 @@
 {% endjavascript %}
 
 {% stylesheet %}
-  .mh-look__grid {
+  .mh-mix__grid {
     display: grid;
     gap: 3rem;
   }
 
   @media screen and (min-width: 990px) {
-    .mh-look__grid {
-      grid-template-columns: 1.2fr 1fr;
-      gap: 6rem;
+    .mh-mix__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 5rem;
       align-items: center;
     }
 
-    .mh-look__grid--flip .mh-look__media {
+    .mh-mix__grid--solo {
+      grid-template-columns: minmax(0, 72rem);
+      justify-content: center;
+    }
+
+    .mh-mix__grid--flip .mh-mix__media {
       order: 2;
     }
   }
 
-  .mh-look__media {
+  .mh-mix__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  .mh-mix__media img,
+  .mh-mix__media .mh-ph {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mh-mix__panel {
+    min-width: 0;
+  }
+
+  .mh-mix__text {
+    margin-top: 1rem;
+  }
+
+  /* Stage: a soft rounded backdrop that the two rows sit on */
+  .mh-mix__stage {
+    --mh-piece: clamp(15rem, 44vw, 26rem);
+    margin-top: 2.4rem;
+    padding: 1.6rem 0;
+    border-radius: 2.4rem;
+    background:
+      radial-gradient(60% 50% at 50% 30%, rgba(var(--mh-sun), 0.22), transparent 70%),
+      radial-gradient(60% 50% at 50% 75%, rgba(var(--mh-berry), 0.16), transparent 70%),
+      rgba(var(--color-foreground), 0.04);
+    overflow: hidden;
+  }
+
+  .mh-mix__row {
     position: relative;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
   }
 
-  .mh-look__media img,
-  .mh-look__media .mh-ph {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .mh-mix__row + .mh-mix__row {
+    margin-top: -1.2rem;
   }
 
-  .mh-look__text {
-    margin-top: 1.2rem;
-  }
-
-  .mh-look__items {
-    margin: 2.4rem 0;
-    display: grid;
-    gap: 1.6rem;
-  }
-
-  .mh-look__item {
-    display: grid;
-    grid-template-columns: 8.8rem 1fr;
-    gap: 1.6rem;
-    align-items: center;
-    padding-bottom: 1.6rem;
-    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.15);
-  }
-
-  .mh-look__thumb {
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-  }
-
-  .mh-look__thumb img,
-  .mh-look__thumb .mh-placeholder {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .mh-look__info {
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  .mh-look__title {
-    font-weight: 600;
-    color: rgb(var(--color-foreground));
-    text-decoration: none;
+  .mh-mix__row-label {
+    position: absolute;
+    top: 0.4rem;
+    left: 1.6rem;
+    z-index: 2;
     margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(var(--color-foreground), 0.6);
   }
 
-  .mh-look__variant.select__select {
+  .mh-mix__track {
+    display: flex;
+    margin: 0;
+    padding: 0 calc(50% - var(--mh-piece) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .mh-mix__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mh-mix__track:focus-visible {
+    outline: 0.2rem solid rgb(var(--color-foreground));
+    outline-offset: -0.4rem;
+  }
+
+  .mh-mix__item {
+    flex: 0 0 var(--mh-piece);
+    scroll-snap-align: center;
+    display: grid;
+    justify-items: center;
+    cursor: pointer;
+  }
+
+  .mh-mix__item.is-active {
+    cursor: default;
+  }
+
+  .mh-mix__art {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    display: grid;
+    place-items: center;
+    scale: 0.62;
+    opacity: 0.4;
+    filter: saturate(0.6);
+    transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease, filter 0.5s ease, rotate 0.5s ease;
+  }
+
+  .mh-mix__item:nth-child(odd) .mh-mix__art {
+    rotate: -6deg;
+  }
+
+  .mh-mix__item:nth-child(even) .mh-mix__art {
+    rotate: 6deg;
+  }
+
+  .mh-mix__item.is-active .mh-mix__art {
+    scale: 1;
+    opacity: 1;
+    filter: drop-shadow(0 1.2rem 1.6rem rgba(var(--mh-cocoa), 0.2));
+    rotate: 0deg;
+  }
+
+  .mh-mix__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .mh-mix__caption {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
     min-height: 4.4rem;
-    padding: 0 1.6rem;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .mh-mix__item.is-active .mh-mix__caption {
+    opacity: 1;
+  }
+
+  .mh-mix__item:not(.is-active) .mh-mix__caption {
+    pointer-events: none;
+  }
+
+  .mh-mix__name {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(var(--color-foreground));
+  }
+
+  .mh-mix__soon {
+    margin: 0;
+    font-size: 1.2rem;
+    color: rgba(var(--color-foreground), 0.6);
+  }
+
+  .mh-mix__caption .price {
+    font-size: 1.3rem;
+  }
+
+  .mh-mix__variant {
+    min-height: 3.6rem;
+    padding: 0 1.2rem;
     border: 0.1rem solid rgba(var(--color-foreground), 0.4);
     border-radius: var(--inputs-radius);
     background: rgb(var(--color-background));
     color: rgb(var(--color-foreground));
     font: inherit;
+    font-size: 1.3rem;
   }
 
-  .mh-look__message {
+  .mh-mix__arrow {
+    position: absolute;
+    top: 38%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: 0 0.4rem 1.2rem rgba(var(--mh-cocoa), 0.12);
+    translate: 0 -50%;
+    transition: scale 0.2s ease;
+  }
+
+  .mh-mix__arrow:hover {
+    scale: 1.08;
+  }
+
+  .mh-mix__arrow--prev {
+    left: 1.2rem;
+  }
+
+  .mh-mix__arrow--next {
+    right: 1.2rem;
+  }
+
+  .mh-mix__actions {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .mh-mix__message {
     min-height: 2em;
     margin: 1rem 0 0;
     color: rgb(var(--color-foreground));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mh-mix__art,
+    .mh-mix__caption {
+      transition: none;
+    }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Machhli shop the look",
+  "name": "Machhli mix & match",
   "tag": "section",
   "class": "section",
-  "max_blocks": 4,
+  "max_blocks": 16,
   "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Show lifestyle image", "default": true },
     { "type": "image_picker", "id": "image", "label": "Lifestyle image", "info": "Portrait 4:5" },
     { "type": "text", "id": "default_image", "label": "Bundled photo (used when no image is picked)", "info": "e.g. mh-photo-look-fruit-stand.jpg" },
     { "type": "checkbox", "id": "image_right", "label": "Image on the right (desktop)", "default": false },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop as a set" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Get the look" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Top, bottom and cover-up, styled together. Pick your sizes and take the whole look to the beach.</p>" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Build your set" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Mix & match" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Swipe the tops and the bottoms to find your pair, then take the set to the beach.</p>" },
+    { "type": "text", "id": "tops_label", "label": "Top row label", "default": "Tops" },
+    { "type": "text", "id": "bottoms_label", "label": "Bottom row label", "default": "Bottoms" },
     { "type": "text", "id": "choose_label", "label": "Size prompt", "default": "Choose" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add the set to cart" },
+    { "type": "text", "id": "soon_label", "label": "Text for pieces without a product", "default": "Coming soon" },
+    { "type": "text", "id": "shuffle_label", "label": "Shuffle button label", "default": "Shuffle" },
+    { "type": "text", "id": "button_label", "label": "Add button label", "default": "Add the set to cart" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding_top", "label": "Top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
@@ -269,15 +508,35 @@
   ],
   "blocks": [
     {
-      "type": "product",
-      "name": "Product",
-      "settings": [{ "type": "product", "id": "product", "label": "Product" }]
+      "type": "top",
+      "name": "Top",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Use a cut-out photo on a plain background for the best look." },
+        { "type": "text", "id": "title", "label": "Name (when no product is picked)", "default": "Bikini top" },
+        { "type": "text", "id": "art", "label": "Bundled illustration (when no product is picked)", "info": "e.g. mh-art-top-1.svg" }
+      ]
+    },
+    {
+      "type": "bottom",
+      "name": "Bottom",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Use a cut-out photo on a plain background for the best look." },
+        { "type": "text", "id": "title", "label": "Name (when no product is picked)", "default": "Bikini bottom" },
+        { "type": "text", "id": "art", "label": "Bundled illustration (when no product is picked)", "info": "e.g. mh-art-bottom-1.svg" }
+      ]
     }
   ],
   "presets": [
     {
-      "name": "Machhli shop the look",
-      "blocks": [{ "type": "product" }, { "type": "product" }, { "type": "product" }]
+      "name": "Machhli mix & match",
+      "blocks": [
+        { "type": "top", "settings": { "title": "Sol bandeau", "art": "mh-art-top-1.svg" } },
+        { "type": "top", "settings": { "title": "Picnic triangle", "art": "mh-art-top-2.svg" } },
+        { "type": "top", "settings": { "title": "Stripe scoop", "art": "mh-art-top-3.svg" } },
+        { "type": "bottom", "settings": { "title": "Stripe high-waist", "art": "mh-art-bottom-1.svg" } },
+        { "type": "bottom", "settings": { "title": "Picnic cheeky", "art": "mh-art-bottom-2.svg" } },
+        { "type": "bottom", "settings": { "title": "Sol tie-side", "art": "mh-art-bottom-3.svg" } }
+      ]
     }
   ]
 }

@@ -108,23 +108,56 @@
     "look": {
       "type": "mh-shop-the-look",
       "blocks": {
-        "p1": {
-          "type": "product",
-          "settings": {}
+        "t1": {
+          "type": "top",
+          "settings": {
+            "title": "Sol bandeau",
+            "art": "mh-art-top-1.svg"
+          }
         },
-        "p2": {
-          "type": "product",
-          "settings": {}
+        "t2": {
+          "type": "top",
+          "settings": {
+            "title": "Picnic triangle",
+            "art": "mh-art-top-2.svg"
+          }
         },
-        "p3": {
-          "type": "product",
-          "settings": {}
+        "t3": {
+          "type": "top",
+          "settings": {
+            "title": "Stripe scoop",
+            "art": "mh-art-top-3.svg"
+          }
+        },
+        "b1": {
+          "type": "bottom",
+          "settings": {
+            "title": "Stripe high-waist",
+            "art": "mh-art-bottom-1.svg"
+          }
+        },
+        "b2": {
+          "type": "bottom",
+          "settings": {
+            "title": "Picnic cheeky",
+            "art": "mh-art-bottom-2.svg"
+          }
+        },
+        "b3": {
+          "type": "bottom",
+          "settings": {
+            "title": "Sol tie-side",
+            "art": "mh-art-bottom-3.svg"
+          }
         }
       },
       "block_order": [
-        "p1",
-        "p2",
-        "p3"
+        "t1",
+        "t2",
+        "t3",
+        "b1",
+        "b2",
+        "b3"
       ],
       "settings": {
         "color_scheme": "scheme-4",
