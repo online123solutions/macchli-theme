@@ -58,18 +58,7 @@
             endif
           -%}
           <div class="mh-mix__row mh-mix__row--{% if row == 1 %}top{% else %}bottom{% endif %}" data-row>
-            <div class="mh-mix__row-head">
-              <p class="mh-mix__row-label">{{ row_label | escape }}</p>
-              {%- if pieces.size > 1 -%}
-                <button
-                  type="button"
-                  class="link mh-mix__shuffle"
-                  aria-label="{{ section.settings.shuffle_label | escape }} {{ row_label | escape }}"
-                >
-                  {{- section.settings.shuffle_label | escape -}}
-                </button>
-              {%- endif -%}
-            </div>
+            <p class="mh-mix__row-label">{{ row_label | escape }}</p>
             <ul class="mh-mix__track list-unstyled" role="list" aria-label="{{ row_label | escape }}">
               {%- for block in pieces -%}
                 {%- liquid
@@ -122,6 +111,10 @@
       </div>
 
       <div class="mh-mix__actions">
+        <div class="mh-mix__shuffle">
+          <button type="button">{{ section.settings.shuffle_label | escape }} {{ section.settings.tops_label | escape }}</button>
+          <button type="button">{{ section.settings.shuffle_label | escape }} {{ section.settings.bottoms_label | escape }}</button>
+        </div>
         <button type="button" class="button mh-mix__add">{{ section.settings.button_label | escape }}</button>
       </div>
       <p class="mh-mix__message" role="status" aria-live="polite"></p>
@@ -141,10 +134,13 @@
             const state = { items, active: null };
             // Click/tap/Enter opens a panel (not hover: panels move, so hover would chase the cursor)
             items.forEach((item, i) => item.querySelector('.mh-mix__art').addEventListener('click', () => this.go(state, i)));
-            row.querySelector('.mh-mix__shuffle')?.addEventListener('click', () => this.shuffle(state));
             this.go(state, Math.floor(items.length / 2));
             return state;
           });
+          // Two halves of one pill, in row order: tops, bottoms
+          this.querySelectorAll('.mh-mix__shuffle button').forEach((button, i) =>
+            button.addEventListener('click', () => this.shuffle(this.rows[i]))
+          );
           this.querySelector('.mh-mix__add').addEventListener('click', () => this.addSet());
         }
 
@@ -188,6 +184,7 @@
 
         shuffle(state) {
           const n = state.items.length;
+          if (n < 2) return;
           const current = state.items.indexOf(state.active);
           this.go(state, (current + 1 + Math.floor(Math.random() * (n - 1))) % n);
         }
@@ -320,24 +317,8 @@
     --mh-row-h: clamp(14rem, min(32vw, (100svh - 26rem) * 0.45), 44rem);
   }
 
-  .mh-mix__row-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 4.4rem;
-  }
-
-  .mh-mix__shuffle {
-    min-height: 4.4rem;
-    font-size: var(--mh-text-sm);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgb(var(--color-foreground));
-  }
-
   .mh-mix__row-label {
-    margin: 0;
+    margin: 0 0 0.8rem;
     font-size: var(--mh-text-sm);
     font-weight: 700;
     letter-spacing: 0.2em;
@@ -472,7 +453,60 @@
 
   .mh-mix__actions {
     display: grid;
+    gap: 1.2rem;
     margin-top: 2rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .mh-mix__actions {
+      grid-template-columns: auto 1fr;
+    }
+  }
+
+  /* One outlined pill split into two buttons */
+  .mh-mix__shuffle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 0.1rem solid rgb(var(--color-foreground));
+    border-radius: 10rem;
+    overflow: hidden;
+  }
+
+  .mh-mix__shuffle button {
+    min-height: 4.6rem;
+    padding: 0 2rem;
+    border: 0;
+    background: none;
+    color: rgb(var(--color-foreground));
+    font: inherit;
+    font-size: var(--mh-text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mh-mix__shuffle button + button {
+    border-left: 0.1rem solid rgb(var(--color-foreground));
+  }
+
+  .mh-mix__shuffle button:hover {
+    background: rgba(var(--color-foreground), 0.1);
+  }
+
+  /* Inset, because the pill clips anything outside it */
+  .mh-mix__shuffle button:focus-visible {
+    outline: 0.2rem solid rgb(var(--mh-lime));
+    outline-offset: -0.6rem;
+    border-radius: 10rem;
+    box-shadow: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .mh-mix__shuffle button {
+      padding: 0 0.8rem;
+      letter-spacing: 0.02em;
+    }
   }
 
   .mh-mix__message {

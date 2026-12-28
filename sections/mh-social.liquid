@@ -30,7 +30,6 @@
             class="mh-social__tile"
             {% if copy == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}
           >
-            <span class="mh-social__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
             <div class="mh-social__frame">
               {%- if tile_link != blank -%}
                 <a href="{{ tile_link }}" target="_blank" rel="noopener" class="mh-social__link"{% if copy > 1 %} tabindex="-1"{% endif %}>
@@ -115,15 +114,6 @@
     width: clamp(15rem, 22vw, 30rem);
     /* margin, not gap, so every copy is exactly a quarter of the track */
     margin-right: 1.2rem;
-  }
-
-  .mh-social__num {
-    display: block;
-    margin-bottom: 0.6rem;
-    font-size: var(--mh-text-sm);
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    color: rgba(var(--color-foreground), 0.5);
   }
 
   .mh-social__frame {
