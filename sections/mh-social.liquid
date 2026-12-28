@@ -7,7 +7,7 @@
   style="--mh-pad-top: {{ section.settings.padding_top }}px; --mh-pad-bottom: {{ section.settings.padding_bottom }}px;"
 >
   <div class="page-width mh-social__header">
-    <div>
+    <div class="mh-social__title">
       {%- if section.settings.eyebrow != blank -%}
         <p class="mh-eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
@@ -70,7 +70,19 @@
     padding-bottom: 3.2rem;
   }
 
-  .mh-social__header .mh-heading {
+  .mh-social__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.2rem;
+  }
+
+  .mh-social__title .mh-eyebrow {
+    margin: 0;
+  }
+
+  .mh-social__title .mh-heading {
+    font-size: calc(var(--mh-text-lg) * 0.5);
     line-height: 1.05;
   }
 

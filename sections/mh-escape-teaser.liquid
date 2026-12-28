@@ -124,7 +124,7 @@
     grid-area: 1 / 1;
     width: min(36rem, 76vw);
     transform: translate3d(calc(var(--s) * 2.8rem), calc(var(--s) * -3.2rem), calc(var(--s) * -6rem)) skewY(4deg);
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.3, 1), translate 0.7s cubic-bezier(0.6, 0, 0.4, 1),
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.3, 1), translate 0.45s cubic-bezier(0.6, 0, 0.4, 1),
       filter 0.8s ease;
     filter: brightness(calc(1 - var(--s) * 0.08));
   }
@@ -171,7 +171,7 @@
           if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           ['mouseenter', 'focusin'].forEach((t) => this.addEventListener(t, () => (this.paused = true)));
           ['mouseleave', 'focusout'].forEach((t) => this.addEventListener(t, () => (this.paused = false)));
-          const delay = Number(this.dataset.delay) || 5000;
+          const delay = Number(this.dataset.delay) || 3000;
           this.timer = setInterval(() => !this.paused && !document.hidden && this.swap(), delay);
         }
 
@@ -192,8 +192,8 @@
               this.cards[ci].style.zIndex = this.order.length - s;
             });
             front.classList.remove('is-dropping');
-            setTimeout(() => (this.busy = false), instant ? 0 : 800);
-          }, instant ? 0 : 650);
+            setTimeout(() => (this.busy = false), instant ? 0 : 500);
+          }, instant ? 0 : 420);
         }
       }
     );
@@ -230,7 +230,7 @@
       "limit": 5,
       "info": "Leave empty to show the latest reviews."
     },
-    { "type": "range", "id": "swap_seconds", "label": "Seconds between card swaps", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 5 },
+    { "type": "range", "id": "swap_seconds", "label": "Seconds between card swaps", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 3 },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "See all escapes" },
     { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to /pages/escape" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-5" },

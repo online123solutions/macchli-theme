@@ -1,20 +1,46 @@
 {%- comment -%}
-  Two-panel band: early-access newsletter (left) + brand story (right). Stacks on mobile.
+  Full-width brand story bar, plus the early-access newsletter as a pop-up (native <dialog>).
+  The pop-up opens once per visitor, and again after a sign-up to show the result.
   Sign-ups are saved as customers tagged "newsletter" (Shopify customer form).
 {%- endcomment -%}
 <div
-  class="mh-discovery{% if section.settings.swap %} mh-discovery--swap{% endif %}"
+  class="mh-discovery color-{{ section.settings.story_scheme }} gradient mh-section-pad"
   style="--mh-pad-top: {{ section.settings.padding_top }}px; --mh-pad-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  <div class="mh-discovery__panel mh-discovery__signup color-{{ section.settings.signup_scheme }} gradient mh-section-pad">
-    <div class="mh-discovery__inner">
+  <div>
+    {%- if section.settings.story_eyebrow != blank -%}
+      <p class="mh-eyebrow">{{ section.settings.story_eyebrow | escape }}</p>
+    {%- endif -%}
+    <p class="mh-discovery__statement">{{ section.settings.story_heading }}</p>
+  </div>
+  <div>
+    {%- if section.settings.story_text != blank -%}
+      <div class="mh-discovery__text rte">{{ section.settings.story_text }}</div>
+    {%- endif -%}
+    {%- if section.settings.story_link_label != blank and section.settings.story_link != blank -%}
+      <a href="{{ section.settings.story_link }}" class="link mh-discovery__link">
+        {{- section.settings.story_link_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+<mh-early-access>
+  <dialog
+    class="mh-popup color-{{ section.settings.signup_scheme }}"
+    aria-labelledby="MhEarlyAccessTitle-{{ section.id }}"
+  >
+    <button type="button" class="mh-drawer__close mh-popup__close" aria-label="{{ 'accessibility.close' | t }}">
+      {{- 'icon-close.svg' | inline_asset_content -}}
+    </button>
+    <div class="mh-popup__body">
       {%- if section.settings.signup_icon != 'none' -%}
         {%- render 'mh-icon', name: section.settings.signup_icon, class: 'mh-discovery__icon' -%}
       {%- endif -%}
       {%- if section.settings.signup_eyebrow != blank -%}
         <p class="mh-eyebrow">{{ section.settings.signup_eyebrow | escape }}</p>
       {%- endif -%}
-      <h2 class="mh-heading">{{ section.settings.signup_heading }}</h2>
+      <h2 class="mh-heading" id="MhEarlyAccessTitle-{{ section.id }}">{{ section.settings.signup_heading }}</h2>
       {%- if section.settings.signup_text != blank -%}
         <div class="mh-discovery__text rte">{{ section.settings.signup_text }}</div>
       {%- endif -%}
@@ -22,6 +48,7 @@
       {%- assign form_id = 'MhNewsletter-' | append: section.id -%}
       {%- form 'customer', id: form_id, class: 'mh-newsletter' -%}
         <input type="hidden" name="contact[tags]" value="newsletter,early-access">
+        {%- if form.posted_successfully? or form.errors -%}<span data-form-result hidden></span>{%- endif -%}
         {%- if form.posted_successfully? -%}
           <p class="mh-newsletter__success" role="status" tabindex="-1" autofocus>
             {{ section.settings.success_message | escape }}
@@ -59,59 +86,57 @@
         {%- endif -%}
       {%- endform -%}
     </div>
-  </div>
-
-  <div class="mh-discovery__panel mh-discovery__story color-{{ section.settings.story_scheme }} gradient mh-section-pad">
-    <div class="mh-discovery__inner">
-      {%- if section.settings.story_eyebrow != blank -%}
-        <p class="mh-eyebrow">{{ section.settings.story_eyebrow | escape }}</p>
-      {%- endif -%}
-      <p class="mh-discovery__statement">{{ section.settings.story_heading }}</p>
-      {%- if section.settings.story_text != blank -%}
-        <div class="mh-discovery__text rte">{{ section.settings.story_text }}</div>
-      {%- endif -%}
-      {%- if section.settings.story_link_label != blank and section.settings.story_link != blank -%}
-        <a href="{{ section.settings.story_link }}" class="link mh-discovery__link">
-          {{- section.settings.story_link_label | escape -}}
-        </a>
-      {%- endif -%}
-    </div>
-  </div>
-</div>
+  </dialog>
+</mh-early-access>
 
 {% stylesheet %}
   .mh-discovery {
     display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  @media screen and (min-width: 750px) {
-    .mh-discovery {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .mh-discovery--swap .mh-discovery__signup {
-      order: 2;
-    }
-  }
-
-  .mh-discovery__panel {
-    display: flex;
-    align-items: center;
     padding-left: 2rem;
     padding-right: 2rem;
   }
 
   @media screen and (min-width: 990px) {
-    .mh-discovery__panel {
+    .mh-discovery {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 6rem;
+      align-items: end;
       padding-left: 6rem;
       padding-right: 6rem;
     }
+
+    .mh-discovery > div > .mh-discovery__text {
+      margin-top: 0;
+    }
   }
 
-  .mh-discovery__inner {
-    max-width: 56rem;
-    width: 100%;
+  .mh-popup {
+    width: min(52rem, calc(100vw - 3.2rem));
+    padding: 0;
+    border: 0;
+    border-radius: 2.4rem;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+  }
+
+  .mh-popup::backdrop {
+    background: rgba(var(--mh-cocoa), 0.5);
+  }
+
+  .mh-popup__close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+  }
+
+  .mh-popup__body {
+    padding: 4rem 2.4rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .mh-popup__body {
+      padding: 4.8rem;
+    }
   }
 
   .mh-discovery__icon {
@@ -192,14 +217,57 @@
   }
 {% endstylesheet %}
 
+{% javascript %}
+  if (!customElements.get('mh-early-access')) {
+    customElements.define(
+      'mh-early-access',
+      class MhEarlyAccess extends HTMLElement {
+        connectedCallback() {
+          const dialog = this.querySelector('dialog');
+          const open = () => dialog.isConnected && !dialog.open && dialog.showModal();
+          this.querySelector('.mh-popup__close').addEventListener('click', () => dialog.close());
+          // Click on the backdrop (outside the panel) closes it.
+          dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+
+          // Theme editor: only show it while its section is selected.
+          if (window.Shopify?.designMode) {
+            const section = this.closest('.shopify-section');
+            section.addEventListener('shopify:section:select', open);
+            section.addEventListener('shopify:section:deselect', () => dialog.close());
+            return;
+          }
+
+          // Back from submitting the form: show the thank-you or the error.
+          if (this.querySelector('[data-form-result]')) return open();
+
+          const key = 'mh-early-access-seen';
+          try {
+            if (localStorage.getItem(key)) return;
+          } catch (e) {
+            return; // Storage blocked: we could not remember a dismissal, so don't nag.
+          }
+          const show = () =>
+            setTimeout(() => {
+              // Don't interrupt an open menu, search or cart drawer; try again on the next page load.
+              if (document.body.className.includes('overflow-hidden')) return;
+              open();
+              localStorage.setItem(key, '1');
+            }, 3000); // Leaves time for the logo intro screen to lift.
+          if (document.readyState === 'complete') show();
+          else window.addEventListener('load', show, { once: true });
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
 {% schema %}
 {
   "name": "Machhli brand discovery",
   "tag": "section",
   "class": "section",
   "settings": [
-    { "type": "checkbox", "id": "swap", "label": "Put sign-up on the right", "default": false },
-    { "type": "header", "content": "Early access panel" },
+    { "type": "header", "content": "Early access pop-up" },
     { "type": "color_scheme", "id": "signup_scheme", "label": "Colour scheme", "default": "scheme-2" },
     {
       "type": "select",
@@ -220,7 +288,7 @@
     { "type": "richtext", "id": "signup_text", "label": "Text", "default": "<p>Get early access to new drops, limited collections and exclusive offers.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign me up" },
     { "type": "text", "id": "success_message", "label": "Success message", "default": "You're on the list. See you by the water." },
-    { "type": "header", "content": "Brand story panel" },
+    { "type": "header", "content": "Brand story bar" },
     { "type": "color_scheme", "id": "story_scheme", "label": "Colour scheme", "default": "scheme-1" },
     { "type": "text", "id": "story_eyebrow", "label": "Eyebrow", "default": "Our story /" },
     {
